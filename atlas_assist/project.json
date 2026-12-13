@@ -1,0 +1,10 @@
+{
+  "project": "sport-governance-and-administration",
+  "sources": [
+    "README.md",
+    "lab/README.md",
+    "lab/FACILITATOR.md",
+    "practice/deploying-agents.md"
+  ],
+  "sample_query": "repeat attendance"
+}
