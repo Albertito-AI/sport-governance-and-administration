@@ -6,6 +6,8 @@ PDF ISBN: **9789819487318**
 
 [Download the PDF](https://github.com/Albertito-AI/sport-governance-and-administration/releases/download/v1.1.0/Sport_Governance_and_Administration.pdf) · [Cite this edition on Zenodo](https://doi.org/10.5281/zenodo.24531222) · [Author’s teaching page](https://alberttansinhon.com/sport-governance/) · [ORCID](https://orcid.org/0009-0001-8996-7933)
 
+**A mind sports case for clubs.** [Play a 15-minute relay](https://albertito-ai.github.io/Albertito-AI/math-arcade/club-relay/) in pairs. Should a team using software assistance compete in the same division? Set a rule before the first move, then compare your reasons. This separate activity comes from Albert Tan Sin Hon’s [Tan Rank Lab](https://alberttansinhon.com/tan-rank-lab/). [Read the field manual](https://alberttansinhon.com/tan-rank-lab/manual/).
+
 A federation can approve an event while the clinician withholds clearance, the sponsor refuses a revised programme and a club cannot get its players home. The administrator has to establish which decisions can stand, what must change and who answers to the people affected. This textbook and companion bring those responsibilities into the same room.
 
 | Start here | What you can do |
