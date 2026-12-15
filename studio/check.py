@@ -4,6 +4,7 @@ import re
 import sys
 from pathlib import Path
 from html.parser import HTMLParser
+from itertools import combinations
 
 HERE = Path(__file__).resolve().parent
 TRACKS = ['Running a club', 'Running a competition', 'Serving a community']
@@ -46,6 +47,34 @@ def validate(cases):
     require(len({c['title'] for c in cases})==12,'Duplicate title')
 
 
+def short_rotas(morning_stewards=0, afternoon_scorers=0):
+    """Count volunteer sets per shift after dropping the plate in S03."""
+    volunteers = set(range(12))
+    friday = {0, 1, 2}
+    trained = friday | {3}
+    # Friday helpers can work just one more shift. Count each pair of
+    # on-duty sets once, irrespective of how the desks are assigned.
+    total = 0
+    for am in combinations(volunteers, 12 - morning_stewards):
+        if len(trained.intersection(am)) < 2:
+            continue
+        available = volunteers - friday.intersection(am)
+        for pm in combinations(available, 9 - afternoon_scorers):
+            if len(trained.intersection(pm)) + afternoon_scorers >= 2:
+                total += 1
+    return total
+
+
+def check_s03(case):
+    counts = (short_rotas(), short_rotas(afternoon_scorers=1), short_rotas(morning_stewards=1))
+    require(counts == (0, 8, 24), f'S03 rota counts changed: {counts}')
+    option, feedback = case['second'][1]
+    require('hire an afternoon scorer' in option and '4,000 shillings' in feedback,
+            'S03 round 2B must provide and cost the second afternoon scorer')
+    print('S03 shortened tournament: 0 unaided rotas, 8 with a paid afternoon scorer, '
+          '24 with a paid morning steward.')
+
+
 def detail(title, body):
     return f'<details>\n<summary>{title}</summary>\n\n{body}\n\n</details>'
 
@@ -78,6 +107,7 @@ def edition(track, cases):
 if __name__ == '__main__':
     cases = read()
     validate(cases)
+    check_s03(cases[2])
     for t, file in enumerate(FILES):
         expected = edition(t,cases[4*t:4*t+4])
         if sys.argv[1:]==['--render']:

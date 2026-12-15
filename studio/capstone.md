@@ -40,7 +40,7 @@ By minute 60 submit the revised budget, an order of play, a return undertaking, 
 
 ## Hearing · Minutes 60 to 75
 
-The community panel speaks first. Operations must demonstrate one feasible timetable. The board must ask what happens if the ten free bibs do not arrive. Vote and record dissent. Ask someone from another group to identify one action that cannot be postponed.
+The community panel speaks first. Operations must demonstrate one feasible timetable. The board must ask what happens if the second offer falls through. Vote and record dissent. Ask someone from another group to identify one action that cannot be postponed.
 
 <details>
 <summary>Debrief and answer key · Minutes 75 to 90</summary>

@@ -2,6 +2,8 @@
 
 [Teaching companion](../README.md) · [Zenodo record](https://zenodo.org/records/25232712) · [Reading guide](https://zenodo.org/records/25232712/files/A_Reading_Guide.pdf?download=1) · [Complete ZIP](https://zenodo.org/records/25232712/files/Sport_Governance_Teaching_Archive_1.0.0.zip?download=1)
 
+**Teaching with this edition?** See the [corrections to the scoring rota and event readiness sheet](corrections-1.0.0.md). For the 2023 host selection exercise, the [World Rugby announcement](https://www.rugbyworldcup.com/en/news/294487/world-rugby-awards-rwc-2023-to-france) reports both rounds of voting.
+
 ## Which work should I cite?
 
 **For an exercise** give Albert Tan Sin Hon, *Sport Governance and Administration: Cases, Simulations and Practitioner Tools* (Tan Sin Hon Albert, version 1.0.0, 15 December 2026), [10.5281/zenodo.25232712](https://doi.org/10.5281/zenodo.25232712), followed by the case code and the path inside the ZIP. For the hall booking, add W01, `companion/club/01-handover.md`. The version DOI fixes the files used in your class.

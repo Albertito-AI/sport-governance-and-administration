@@ -21,7 +21,7 @@ Each file starts with a real event and two sources. A separate, fictional commit
 
 ## Teach a class or run a club evening
 
-- [International_Sports_Governance.pdf](International_Sports_Governance.pdf) contains all six cases, a chair’s guide and two worksheets. Print single-sided. Give out pages 3, 5, 7, 9, 11 or 13 as appropriate. The chair holds the following even page. Copy pages 15 and 16 for the committee and research records.
+- [International_Sports_Governance.pdf](International_Sports_Governance.pdf) contains all six cases, a chair’s guide and two worksheets. Share the link so each reader can download a personal copy. Check the [rights notice](../RIGHTS.md) before distributing copies to a group. Print single-sided. Readers use page 3, 5, 7, 9, 11 or 13 as appropriate. The chair holds the following even page. Use pages 15 and 16 for the committee and research records.
 - [Would you publish it?](challenge.md) gives two teams six sentences to defend, correct or hold back. A reader working alone can reveal each answer separately.
 - [Research design clinic](research.md) turns one file into a 60-minute investigation with two readers and a ten-point marking guide. Use a fresh [evidence record](record.md) for each claim. The complete course including the editorial exercise and clinic takes six hours and 20 minutes before breaks.
 - For a shorter session combine the 20-minute exercise with any one case. Let a reader take a role orally or in writing and make the changed file available in the same accessible format. No exercise requires personal disclosure.

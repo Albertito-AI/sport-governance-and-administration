@@ -24,7 +24,7 @@ Read each real case on its own terms. Use the [16 practitioner instruments](../t
 
 ## Teach, test and challenge
 
-- [17-page print edition](Meridian_Games_Seminars.pdf) · Print single-sided. Hand out the odd pages from 3 to 15. The chair keeps the matching even pages. Make copies of the blank record on page 17.
+- [17-page print edition](Meridian_Games_Seminars.pdf) · Share the link so each reader can download a personal copy. Check the [rights notice](../RIGHTS.md) before distributing copies to a group. Print single-sided. Readers use the odd pages from 3 to 15 and the blank record on page 17. The chair keeps the matching even pages.
 - [Change one fact](Change_one_fact.html) · On GitHub select **Download raw file** and open the saved HTML in a browser with JavaScript enabled. Predict the result, edit one number and test the calculation. Thirty preset examples are available. The page works offline. Use fictional notes only. Save any record you need via the print control before leaving.
 - [Chair’s guide](teaching.md) · Seven 45-minute seminars, a short format, two marking examples and a plan for checking whether reasoning transfers.
 - [Decision record](record.md) · Keep the original reasons beside the revised ones. Ask a second reader to argue for setting the decision aside.

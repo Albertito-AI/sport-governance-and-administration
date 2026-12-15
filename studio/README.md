@@ -8,8 +8,10 @@ These twelve fictional simulations give a board, class or club two chances to de
 
 ## Start now
 
+**Using the first Zenodo release?** Read the [correction to the S03 rota](../teaching/corrections-1.0.0.md) before teaching from page 8 or using the original offline file.
+
 - **On GitHub**, open any of the three casebooks below. Expand one role card at a time, record your decision and open its consequence. The second brief and worked answers stay folded until requested.
-- **In print**, use the [30-page workshop booklet](Sport_Governance_Decision_Room.pdf). Print the selected case single-sided. Separate the role cards on the odd page and keep the next page for the chair. The blank decision sheet is on page 27. Use pages 29 and 30 for the full board hearing.
+- **In print**, use the [30-page workshop booklet](Sport_Governance_Decision_Room.pdf). Share the booklet link so each reader can download a personal copy. Check the [rights notice](../RIGHTS.md) before distributing copies to a group. Print the selected case single-sided. Separate the role cards on the odd page and keep the next page for the chair. The blank decision sheet is on page 27. Use pages 29 and 30 for the full board hearing.
 - **Offline**, open [Decision_Room.html](Decision_Room.html), use GitHub's Download raw file control and open the saved HTML file in a browser. No account or installation is needed to play. Choose a case and make two decisions. Write, revise and print a minute or save a text record before leaving. The app makes no network calls. Your notes are kept in the page until you leave the case or reload. Use fictional notes only. A saved or printed copy is yours to manage.
 - **With a group**, use the [facilitator guide](facilitator.md), [decision sheet](record.md), [review rubric](assessment.md), [comparison readings](sources.md) and [three linked emergencies](capstone.md). The Markdown materials work without scripts. All teaching materials are in English.
 
@@ -38,6 +40,6 @@ In the [Meridian Games academy](../academy/README.md), ask when an athlete’s v
 
 ## Check or adapt a session
 
-From the repository root run `python3 -BI studio/check.py` and `node studio/test_room.cjs` with Python 3.10+ and Node 18+. Neither command installs packages. The Python check compares each casebook with the data in the offline page. The Node test exercises 108 two-decision paths using simulated browser controls. It cannot assess visual rendering, printing, human judgement or learning outcomes. For an intentional content update, edit the JSON data block in the HTML, run `python3 -BI studio/check.py --render` and review the three regenerated casebooks before rerunning the checks.
+From the repository root run `python3 -BI studio/check.py` and `node studio/test_room.cjs` with Python 3.10+ and Node 18+. Neither command installs packages. The Python check compares each casebook with the data in the offline page and counts possible volunteer rotas for the shortened tournament in S03. The Node test exercises 108 two-decision paths using simulated browser controls. It cannot assess visual rendering, printing, human judgement or learning outcomes. For an intentional content update, edit the JSON data block in the HTML, run `python3 -BI studio/check.py --render` and review the three regenerated casebooks before rerunning the checks.
 
 The programme is directed by Albert Tan Sin Hon. OpenAI Codex assisted with scenarios, teaching materials and software. These resources have had internal checks. They have yet to undergo external evaluation with learners. No governing body or publisher named in the readings is presented as endorsing them.

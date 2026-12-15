@@ -7,13 +7,13 @@ The skill is to make an accountable choice before the deadline. A participant ca
 | Time | Group | Run the session |
 |---|---|---|
 | 10 minutes | One reader | Read for two minutes. Commit in two. Reveal the change, decide again and write a minute in four. Use two for the transfer test. |
-| 25 minutes | Chair and three voices | Allow three minutes to read, five to hear each voice, four to decide, five to revise, five to write and three to challenge. |
+| 25 minutes | Chair and three voices | Allow three minutes to read, five in total to hear all three voices, four to decide, five to revise, five to write and three to challenge. |
 | 60 minutes | Two committees | Both play the same 25-minute case. Swap records for ten minutes of blind review. Spend fifteen minutes arguing for the strongest dissent. Use the last ten to rewrite the minute and compare it with the original. |
 | 90 minutes | Board, operations desk and community panel | Run the [linked event](capstone.md). The panel can demand reasons and withhold its support. Only the named decision maker can make the order. |
 
 The group can choose a reader, use large print or take the case orally. Offer equivalent preparation time when interpretation or another format is needed. Never require a learner to disclose financial hardship, religion, disability or personal experience. Rotate roles. Let the person who spoke least summarise the decision if they wish.
 
-For a paper session give each speaker only their own card. On a shared device let each speaker open and close one voice before passing it on. These are teaching reveals, with no access controls. Students may also work from the entire record. The chair should ask each person what they know directly and what would change their view.
+For a paper session, ask each speaker to use their own card. Share a link so each reader can download a personal copy. Check the [rights notice](../RIGHTS.md) before distributing copies to a group. On a shared device let each speaker open and close one voice before passing it on. These are teaching reveals, with no access controls. Students may also work from the entire record. The chair should ask each person what they know directly and what would change their view.
 
 ## A six-session course
 
@@ -32,7 +32,7 @@ Allow one hour per meeting. Assign the second case as an unseen transfer exercis
 
 1. **S01.** Return to the day the invitation was drafted. Which suppliers might never have bid? A cheaper price alone cannot answer that.
 2. **S02.** Put the English, Malay and accessible delivery times on the board. Start the clock only once the stipulated texts are all usable. Count affirmative votes separately from those present.
-3. **S03.** Draw a two-column rota. A valid total can still leave one scoring desk empty. Ask whether the people first to arrive can decline another shift without losing the next invitation.
+3. **S03.** Draw a two-column rota. A valid total can still leave one scoring desk empty. If the committee drops the plate, ask which volunteers are still eligible to score after all twelve have worked the morning. Ask whether the people first to arrive can decline another shift without losing the next invitation.
 4. **S04.** Give one person two entries. Ask whether removing their second win after the draw removes the advantage of a second chance. Ask about people turned away before they could register.
 5. **S05.** Calculate both possible tables before and after the correction. The champion and travel award can have different evidential thresholds.
 6. **S06.** Ask the referee to identify the source of the original call. Then remove the second flag from the facts. The same technology failure can lead to a different order.

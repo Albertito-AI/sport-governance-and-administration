@@ -299,7 +299,7 @@ This preserves a fallback. Check what work disappears before cancelling fixtures
 
 **A.** Hire one scorer and two stewards, then split the Friday helpers.
 
-**B.** Ask to drop the plate and redistribute the trained volunteers.
+**B.** Seek approval to drop the plate. Ask the director to hire an afternoon scorer.
 
 **C.** Hire three stewards and keep the full schedule.
 
@@ -315,7 +315,7 @@ You reach the ceiling. Show each session has twelve helpers including two scorer
 <details>
 <summary>Round 2 · Consequence of B</summary>
 
-This fits the cap. Record the sporting cost and invite challenges from affected teams.
+All twelve volunteers work the morning. Only one can score again. The second scorer costs 4,000 shillings.
 
 </details>
 
