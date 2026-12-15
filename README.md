@@ -23,6 +23,8 @@ A federation can approve an event while the clinician withholds clearance, the s
 
 The [teaching archive, version 1.0.0](https://doi.org/10.5281/zenodo.25232712) contains the 22 book exercises and 35 further cases, three hearings and 16 editable instruments. Use the [corrected S03 booklet and T08 workbook](https://alberttansinhon.com/sport-governance/#corrections) in place of the originals in the archive. Cite the archive separately from the textbook.
 
+[Can we award the trophy?](https://alberttansinhon.com/sport-governance/#certify) Use Chapters 6 and 15 with case S05. Decide whether the trophy and the travel grant can be released together. For a mathematical extension, try [How many matchdays prove who won?](https://github.com/Albertito-AI/atlas-open-mathematics/blob/f2af65aa1f0b33e7b1f7bcdd7ff8221682afd9be/research/five_questions/league/README.md) The working paper is separate from the book and teaching archive.
+
 Start with the [30-minute sport participation grant exercise](https://alberttansinhon.com/explore/facilitator-guide/#sport). The group tests a funding claim, records the evidence it would need and revisits the decision when a fact changes. Share a source or a classroom finding through the [community field-note form](https://github.com/Albertito-AI/Albertito-AI/issues/new?template=community-field-note.yml), or explore related work in the [Sport Governance, Administration and Development community](https://zenodo.org/communities/sport-governance-development/).
 
 Universities, federations and clubs can [enquire about an author-led workshop with Albert Tan Sin Hon](https://alberttansinhon.com/work-with-albert/#sport-governance). Include the audience and the decision you want participants to practise.
