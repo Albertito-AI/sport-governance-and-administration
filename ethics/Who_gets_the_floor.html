@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Who gets to be in the room? | Sports Ethics and Institutional Integrity Academy</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f41;--teal:#006155;--paper:#f6f4ed;--mint:#dceee9;--rule:#a9bbb9;--orange:#ffcd83;--red:#8a3125}
+body{color:var(--ink);background:var(--paper);font:1rem/1.5 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+.wrap{width:min(92%,70rem);margin:auto}
+header{background:var(--ink);color:white;border-top:.4rem solid var(--orange);padding:1.6rem 0}
+header .k{color:var(--orange)}
+h1,h2,p{margin:0 0 .7rem}
+h1,h2{font:700 1.7rem/1.1 Georgia,serif}
+h1{font-size:clamp(2.1rem,5vw,3.8rem)}
+p{max-width:75ch}
+.k{font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+main{padding:1.5rem 0}
+fieldset,aside,section,details{min-width:0;margin:0;border:1px solid var(--rule);border-radius:.55rem;background:white;padding:1rem}
+fieldset{margin-bottom:1.3rem}
+legend{font-weight:750;padding:0 .35rem}
+.rounds,.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.rounds label{flex:1 1 14rem;padding:.7rem;border-radius:.3rem;background:var(--paper)}
+input{accent-color:var(--teal);width:1.2rem;height:1.2rem;margin:0 .3rem 0 0;vertical-align:middle}
+label,button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #ae4309;outline-offset:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+#seats{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.place{display:block;border:1px solid var(--rule);border-radius:.3rem;padding:.65rem;min-width:0}
+.place.on{background:var(--mint);border-color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+.place.off{background:#f2f2ef;cursor:default}
+.place strong{font-size:1.08rem}
+.place span{display:block;margin-top:.25rem;font-size:.91rem}
+#total{font:700 2.4rem/1.15 Georgia,serif}
+#status{border-left:.3rem solid var(--teal);padding:.7rem;background:var(--mint);font-weight:700}
+#status.fail{background:#fff0de;color:var(--red);border-color:var(--red)}
+aside p{font-size:.97rem}
+button{font:inherit;font-weight:650;padding:.56rem .9rem;border-radius:.3rem;background:var(--teal);border:1px solid var(--teal);color:white;min-height:2.8rem}
+button.light{background:white;color:var(--teal)}
+button:hover{color:white;background:var(--ink)}
+details,.write{margin-top:1rem}
+summary{font-weight:750;color:var(--teal);padding:.2rem 0}
+li{margin:.5rem 0}
+textarea{resize:vertical;padding:.7rem;width:100%;font:inherit;display:block;border:1px solid #577475;border-radius:.3rem;margin:.4rem 0 1rem}
+.printonly{display:none;white-space:pre-wrap}
+footer{padding:1rem 0;border-top:1px solid var(--rule);font-size:.9rem}
+@media(max-width:48rem){.layout{grid-template-columns:1fr}.rounds label{flex-basis:100%}.place{padding:.5rem}#seats{gap:.35rem}}
+@media(max-width:22rem){#seats{grid-template-columns:1fr}}
+@media print{
+@page{margin:14mm}
+body,header,aside,section,footer{color:#101619;background:white}
+body{font-size:11pt}.wrap{width:100%}header{padding:0;border:none}header p:not(.k),fieldset,.choose,details,button,textarea,.actions,.hint{display:none}
+h1{font-size:20pt}h2,#total{font-size:16pt}.layout{display:block}.printonly{display:block}
+aside,section{border:none;padding:0}header .k,#status{color:black;background:white}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="k">Sports Ethics and Institutional Integrity Academy · H03</p>
+<h1>Who gets to be in the room?</h1>
+<p>Last time, the chair closed debate while a delegate waited on screen. The minutes described a unanimous decision. This time eight people must have a genuine chance to speak and vote. Choose who joins remotely, then defend the cost.</p>
+</div></header>
+<main class="wrap">
+<noscript>Use the written hearing in hearing.md for a complete exercise without JavaScript.</noscript>
+<fieldset>
+<legend>1 · Change the evidence</legend>
+<div class="rounds">
+<label><input type="radio" name="stage" id="r0" checked> Opening · link costs 50</label>
+<label><input type="radio" name="stage" id="r1"> B withdraws · link costs 50</label>
+<label><input type="radio" name="stage" id="r2"> B stays in the hall · link costs 51</label>
+</div>
+</fieldset>
+<div class="layout">
+<section class="choose">
+<h2>2 · Pick up to two remote places</h2>
+<p>One person from each district must remain in the hall. Only willing delegates can join remotely. Tick a third or place a whole district on screen to see why that plan fails.</p>
+<div id="seats"></div>
+</section>
+<aside>
+<p class="k">Your motion</p>
+<div aria-live="polite" aria-atomic="true">
+<p id="stage"></p>
+<p id="choice"></p>
+<p id="total"></p>
+<p id="status"></p>
+<p id="math"></p>
+<p id="burden"></p>
+</div>
+<p>Each delegate receives 10 for preparation. A remote place replaces a journey with 10 for connection. Add the link fee once if anyone connects.</p>
+<p>Above 500 credits the board must cancel a clinic for two new scorers to release the full 20. The ceiling is then 520. Nobody can pay their own way.</p>
+<div class="actions"><button type="button" class="light" id="empty">Clear seats</button></div>
+</aside>
+</div>
+<details id="compare">
+<summary>3 · Reveal the affordable alternatives</summary>
+<p>The list excludes arrangements without permission or district representation. It does not rank the alternatives by fairness.</p>
+<ul id="options"></ul>
+<p id="lesson"></p>
+</details>
+<section class="write">
+<h2>4 · Defend your decision</h2>
+<p id="prompt">Who has to compromise? How would you restore an unheard turn before the vote? Explain why another committee could reasonably disagree.</p>
+<label for="note"><strong>Committee minute and dissent</strong> · fictional details only</label>
+<textarea rows="5" id="note" autocomplete="off" maxlength="1800" aria-describedby="prompt"></textarea>
+<p class="printonly" id="copy"></p>
+<p class="hint">Your notes stay on this page as you change seats or evidence. Update them before printing the current proposal. No entries are submitted. The file has no save service.</p>
+<div class="actions"><button type="button" id="print">Print current proposal</button><button type="button" id="erase" class="light">Clear notes</button></div>
+</section>
+</main>
+<footer class="wrap">Albert Tan Sin Hon · Sport Governance and Administration · Working supplement · 15 December 2026. Fictional board exercise. OpenAI Codex assisted with drafting and checks. See hearing.md for the full procedure and review route.</footer>
+<script id="model">
+'use strict';
+const ids='ABCDEFGH', hall=[30,80,40,70,100,90,50,60];
+const districts=['North','South','Islands','West'];
+function willing(i,round){return (round===0?'BDEFH':'DEFH').includes(ids[i]);}
+function inspect(mask,round){
+  const seats=[],errors=[];
+  let halls=0,repeat=0;
+  for(let i=0;i<8;i++){
+    if(mask & (1<<i)){
+      seats.push(ids[i]);
+      if(!willing(i,round))errors.push(ids[i]+' has no current agreement.');
+      if('BE'.includes(ids[i]))repeat++;
+    }else halls+=hall[i];
+  }
+  if(seats.length>2)errors.push('There are only two remote places.');
+  for(let j=0;j<4;j++){
+    if(((mask>>(j*2))&3)===3) errors.push('No delegate from '+districts[j]+' remains in the hall.');
+  }
+  const link=seats.length?(round===2?51:50):0;
+  const cost=80+halls+link+10*seats.length;
+  if(cost>520)errors.push('Over the maximum by '+(cost-520)+' credits.');
+  const result=errors.length?'Cannot proceed. '+errors.join(' '):
+    cost<=500?'Keep the clinic. '+(500-cost)+' credits left.':
+    'Cancel the clinic to proceed. '+(520-cost)+' credits left after the transfer.';
+  return {seats,repeat,halls,link,cost,valid:errors.length===0,result};
+}
+function alternatives(round){
+  const plans=[];
+  for(let i=0;i<256;i++){
+    const plan=inspect(i,round);
+    if(plan.valid)plans.push(plan);
+  }
+  return plans.sort((x,y)=>x.cost-y.cost||x.repeat-y.repeat);
+}
+</script>
+<script id="interface">
+const el=id=>document.getElementById(id);
+const create=tag=>document.createElement(tag);
+let round=0;
+const boxes=[];
+for(let i=0;i<8;i++){
+  const label=create('label'),input=create('input'),name=create('strong'),info=create('span');
+  input.type='checkbox';
+  input.addEventListener('change',refresh);
+  name.textContent=ids[i]+' · '+districts[Math.floor(i/2)];
+  label.append(input,name,info);
+  el('seats').append(label);
+  boxes.push({label,input,info});
+}
+function refresh(){
+  let mask=0;
+  boxes.forEach(({label,input,info},i)=>{
+    input.disabled=!willing(i,round);
+    if(input.disabled)input.checked=false;
+    if(input.checked)mask|=1<<i;
+    label.className='place'+(input.disabled?' off':input.checked?' on':'');
+    info.textContent='Hall '+hall[i]+' · '+(input.disabled?'Hall only':input.checked?'On screen':'Willing')+
+      ('BE'.includes(ids[i])?' · Remote last time':'');
+  });
+  const p=inspect(mask,round);
+  el('stage').textContent=['Opening file · link fee 50','After B withdraws · link fee 50','After B withdraws · link fee 51'][round];
+  el('choice').textContent=p.seats.length?'On screen · '+p.seats.join(' and '):'Everyone in the hall';
+  el('total').textContent=p.cost+' credits';
+  el('math').textContent='80 preparation + '+p.halls+' hall + '+10*p.seats.length+' connections + '+p.link+' link.';
+  el('status').textContent=p.result;
+  el('status').className=p.valid?'':'fail';
+  el('burden').textContent='People assigned to a screen for a second time · '+p.repeat;
+}
+function change(n){
+  round=n;
+  el('compare').open=false;
+  const list=el('options');
+  list.textContent='';
+  for(const p of alternatives(n)){
+    const li=create('li');
+    li.textContent=p.seats.join(' and ')+' · '+p.cost+' credits · Repeats '+p.repeat+'. '+p.result;
+    list.append(li);
+  }
+  el('lesson').textContent=['Would saving ten credits justify repeating both remote assignments?',
+    'Could paying ten credits more be worth losing a whole clinic?',
+    'If the clinic must go to fund any meeting, would you postpone instead?'][n];
+  el('prompt').textContent=n===0?'Who has to compromise? How would you restore an unheard turn before the vote? Explain why another committee could reasonably disagree.':
+    'A patron offers 100 for confidential athlete comments. The board may never share them. Respond, defend the cost of your plan and explain how you will restore a lost speaking turn.';
+  refresh();
+}
+for(let i=0;i<3;i++)el('r'+i).addEventListener('change',()=>{if(el('r'+i).checked)change(i);});
+el('empty').addEventListener('click',()=>{boxes.forEach(b=>b.input.checked=false);refresh();});
+function copyNote(){el('copy').textContent=el('note').value;}
+el('note').addEventListener('input',copyNote);
+el('erase').addEventListener('click',()=>{el('note').value='';copyNote();el('note').focus();});
+el('print').addEventListener('click',()=>{copyNote();window.print();});
+change(el('r2').checked?2:el('r1').checked?1:0);
+</script>
+</body>
+</html>
