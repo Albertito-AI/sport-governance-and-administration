@@ -25,7 +25,7 @@ def read_records(directory):
     records = {}
     for table, columns in HEADERS.items():
         with (directory / (table + ".csv")).open(encoding="utf-8", newline="") as stream:
-            reader = csv.DictReader(stream)
+            reader = csv.DictReader(stream, strict=True)
             if tuple(reader.fieldnames or ()) != columns:
                 raise EvidenceError(f"{table}: unexpected columns")
             records[table] = list(reader)
@@ -157,10 +157,11 @@ def main():
     args = parser.parse_args()
     try:
         result = reconcile(read_records(args.fixtures))
-    except (EvidenceError, OSError, csv.Error) as exc:
+        output = json.dumps(result, indent=2, ensure_ascii=False)
+    except (ValueError, OSError, csv.Error) as exc:
         print(json.dumps({"status": "escalate: evidence incomplete", "detail": str(exc)}, indent=2))
         return 2
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(output)
     return 0 if result["lowest_worst_cost_eligible_plans"] else 1
 
 

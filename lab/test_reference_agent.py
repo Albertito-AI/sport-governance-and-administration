@@ -1,5 +1,10 @@
-import unittest
+import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
 
 from reference_agent import EvidenceError, read_records, reconcile
 
@@ -71,6 +76,28 @@ class DisruptedFixtureTests(unittest.TestCase):
         snapshot = copy.deepcopy(self.records)
         self.assertEqual(reconcile(self.records), reconcile(self.records))
         self.assertEqual(self.records, snapshot)
+
+    def test_invalid_csv_returns_incomplete_evidence_instead_of_a_plan_decision(self):
+        lab = Path(__file__).resolve().parent
+        cases = {"invalid UTF-8": b"\xff", "unterminated quote": b'"1500'}
+        if hasattr(sys, "get_int_max_str_digits"):
+            cases["integer conversion limit"] = b"1" * 641
+            cases["total exceeds JSON conversion limit"] = b"9" * 640 + b"\nF05,general_receivable,1"
+        with tempfile.TemporaryDirectory() as tmp:
+            fixtures = shutil.copytree(lab / "fixtures", Path(tmp) / "fixtures")
+            cash = fixtures / "cash.csv"
+            prefix = cash.read_bytes().rsplit(b",", 1)[0] + b","
+            for name, value in cases.items():
+                with self.subTest(name=name):
+                    cash.write_bytes(prefix + value)
+                    result = subprocess.run(
+                        [sys.executable, "-IB", "-X", "int_max_str_digits=640",
+                         str(lab / "reference_agent.py"), "--fixtures", str(fixtures)],
+                        capture_output=True, text=True, timeout=10,
+                    )
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertEqual(result.stderr, "")
+                    self.assertEqual(json.loads(result.stdout)["status"], "escalate: evidence incomplete")
 
 
 if __name__ == "__main__":
