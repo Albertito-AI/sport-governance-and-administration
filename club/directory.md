@@ -2,13 +2,13 @@
 
 [Club course](README.md) · [Downloadable session planner](Club_finder.html) · [Textbook and teaching companion](../README.md)
 
-Choose a decision, a reader and a record to take away. These 51 cases and two hearings are distinct activities. The same exercise in a different format counts once. The roles suggest who might benefit. The file itself assigns authority.
+Choose a decision, a reader and a record to take away. These 57 cases and three hearings are distinct activities. The same exercise in a different format counts once. The roles suggest who might benefit. The file itself assigns authority.
 
 For a short meeting start with W01 to W04. For two groups use one case each and allow five more minutes to exchange decisions. Ask each group which fact would reverse the other group’s decision.
 
 The 16 editable instruments below are suggestions for further practice. Their specimen rules and settings differ from the cases. Use the image register in the club course for W03.
 
-[Club committee](#club-committee) · [Decision Room](#decision-room) · [Book cases](#book-cases) · [Meridian Games](#meridian-games) · [International cases](#international-cases) · [Board hearings](#board-hearings) · [All instruments](#all-instruments)
+[Club committee](#club-committee) · [Ethics seminars](#ethics-seminars) · [Decision Room](#decision-room) · [Book cases](#book-cases) · [Meridian Games](#meridian-games) · [International cases](#international-cases) · [Board hearings](#board-hearings) · [All instruments](#all-instruments)
 
 ## Club committee
 
@@ -20,6 +20,19 @@ Four fictional decisions at a volunteer club. Open the second brief at minute 10
 | [W02 · Can the club afford to promise 24 places?](../club/02-grant.md) · 25 min | **Matched funding for a grant** · Price volunteer hours and donated kit without counting the same gift twice. | Treasurer, Event organiser | [T03](../tools/T03_grant_appraisal_and_award_conditions.xlsx) |
 | [W03 · Can the same photograph go online and into print?](../club/03-images.md) · 25 min | **Photo permissions and consent** · Decide which newsletter images can stay in print and online after a withdrawal. | Communications lead, Member representative | [Image register](records.md#image-register) |
 | [W04 · Did seven in ten new members come back?](../club/04-return.md) · 25 min | **Member retention** · Check the possible return rates before allocating the spare court hour. | Secretary, Coach | [T09](../tools/T09_participation_cohort_and_follow_up.xlsx) |
+
+## Ethics seminars
+
+In the [ethics academy](../ethics/README.md), record a decision, hear the strongest dissent and respond to new evidence. Use the [fillable workbook](../ethics/Sports_Ethics_Academy.pdf) for the six fictional seminars.
+
+| Activity and time | Decision | Suggested readers | Tool |
+|---|---|---|---|
+| [E01 · What would a vote buy for the swimming club?](../ethics/01-gifts.md) · 40 min | **Gifts and corruption** · Refuse a pool donation tied to a vote and decide whether the host ballot can proceed. | Chair, Member representative | [T13](../tools/T13_safeguarding_and_integrity_triage.docx) |
+| [E02 · Who can choose the last paddler?](../ethics/02-panel.md) · 40 min | **Conflicts of interest** · Replace a selector and decide who can explain disputed evidence. | Coach, Chair | [T14](../tools/T14_selection_appeal_directions_and_reasons.docx) |
+| [E03 · Can a runner afford to say no?](../ethics/03-athletes.md) · 40 min | **Athlete exploitation** · Test whether a runner can decline sponsor work and compare the cost of pay and volunteering. | Treasurer, Member representative | [T07](../tools/T07_sponsorship_rights_and_fulfilment.xlsx) |
+| [E04 · Who lost a place after speaking up?](../ethics/04-speaking.md) · 40 min | **Whistleblowing and retaliation** · Correct a training list without revealing a report or prejudging a tutor. | Member representative, Secretary | [T13](../tools/T13_safeguarding_and_integrity_triage.docx) |
+| [E05 · What can the mayor ask for in return for six free Sundays?](../ethics/05-autonomy.md) · 40 min | **Political interference** · Separate public oversight of a grant from a veto over elected officers. | Chair, Member representative | [T11](../tools/T11_access_delegation_and_community_mandate.docx) |
+| [E06 · Who owes the fifth swimmer an apology?](../ethics/06-repair.md) · 40 min | **Institutional responsibility** · Repair a relay record and consider who else might be missing. | Secretary, Communications lead | [T16](../tools/T16_season_review_and_next_year_allocation.xlsx) |
 
 ## Decision Room
 
@@ -98,12 +111,13 @@ Distinguish the historical record from the fictional committee brief. Try the [e
 
 ## Board hearings
 
-Both exercises use fictional rules. Convene six to twelve people and appoint a clerk to preserve each decision.
+All three exercises use fictional rules. Convene six to twelve people. Follow each file’s instructions for recording the decision. H03 includes an optional [seating exercise](../ethics/Who_gets_the_floor.html).
 
 | Activity and time | Decision | Suggested readers | Tool |
 |---|---|---|---|
 | [H01 · The last evening at Harbour Hall](../studio/capstone.md) · 90 min | **Harbour Hall** · Allocate courts, pay for bibs and defend the public statement. | Chair, Treasurer, Event organiser, Member representative | [T16](../tools/T16_season_review_and_next_year_allocation.xlsx) |
 | [H02 · The final five files](../academy/hearing.md) · 75 min | **Meridian Games** · Resolve a staffing vote, five eligibility checks and a cash shortfall. | Chair, Secretary, Treasurer, Member representative | [T05](../tools/T05_thirteen_week_cash_and_commitments.xlsx) |
+| [H03 · Who gets to be in the room?](../ethics/hearing.md) · 60 min | **Hybrid meetings** · Give all eight delegates a voice while deciding who joins remotely and who risks losing a training clinic. | Chair, Treasurer, Event organiser, Member representative | [T08](../tools/T08_event_run_sheet_raci_and_readiness_gates.xlsx) |
 
 ## All instruments
 

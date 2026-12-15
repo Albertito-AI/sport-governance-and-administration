@@ -31,7 +31,7 @@ node club/test_finder.cjs
 
 The [decision models](check_decisions.py) also run on their own. The [verifier](verify.py) checks links to local files and headings, opens the 16 office packages, reconciles source and workbook hashes and regenerates the [directory](directory.md) and [case finder](Club_finder.html) in memory. It compares the live reading addresses recorded in the four clinics with the ones embedded in the HTML. It cannot detect a later change on an external site.
 
-The [controller test](test_finder.cjs) uses simulated controls to exercise 392 combinations of reader, collection and duration, all 53 activity codes and all 1,378 distinct pairs. It checks the added five minutes, the two-item limit, filtering, reset and the print command. Browser layout, actual printer output and assistive technology need separate checks.
+The [controller test](test_finder.cjs) uses simulated controls to exercise 576 combinations of reader, collection and duration, all 60 activity codes and all 1,770 distinct pairs. It checks the added five minutes, the two-item limit, filtering, reset and the print command. Browser layout, actual printer output and assistive technology need separate checks.
 
 The workbook was reviewed page by page. Its 70 internal links and four source links were checked. A test copy retained all 35 entries after filling, saving and reopening. Readers vary. Test a short entry on your own device. The [manifest](print.sha256) identifies the reviewed PDF and its four source files. A matching hash establishes file identity only.
 

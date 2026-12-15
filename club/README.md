@@ -22,7 +22,7 @@ Four meetings at Harbour Rovers give a new volunteer something concrete to hand 
 
 **On paper or in a PDF reader.** Download the [16-page workbook](Club_Committee_Workbook.pdf). Read the chair’s guide on page 2. Print single-sided, hold back the keys and cut up page 15 for the changes. Alternatively, open a local copy in a reader that supports forms. Try a short entry, save, close and reopen before the session. Keep entries brief so they print in full. The workbook has 35 fields. The [editable text records](records.md) offer more writing room.
 
-**In a browser.** On the [case finder](Club_finder.html) page choose **Download raw file** and open the saved HTML file. Read all four club weeks offline. With JavaScript enabled, search 51 cases and two hearings by word, role, collection or time. Pick up to two to print a meeting plan. Following links to earlier materials, editable instruments or external readings requires a connection. The plan is temporary. Use the [plain directory](directory.md) if you prefer to stay on GitHub.
+**In a browser.** On the [case finder](Club_finder.html) page choose **Download raw file** and open the saved HTML file. Read all four club weeks offline. With JavaScript enabled, search 57 cases and three hearings by word, role, collection or time. Pick up to two to print a meeting plan. Following links to earlier materials, editable instruments or external readings requires a connection. The plan is temporary. Use the [plain directory](directory.md) if you prefer to stay on GitHub.
 
 ## Choose a second exercise
 
@@ -39,4 +39,4 @@ All participants in the club exercises are adults. Harbour Rovers and the four s
 
 [Verification notes and source limits](checks.md) explain how to reproduce the calculations. Albert Tan Sin Hon directs the programme. OpenAI Codex assisted with teaching design, research, layout, software and testing. No cited body is represented as endorsing the material. Classroom evaluation remains open. The book’s edition and rights notice are unchanged.
 
-[Book and teaching companion](../README.md) · [Practitioner instruments](../tools/README.md) · [International cases](../centre/README.md)
+[Book and teaching companion](../README.md) · [Practitioner instruments](../tools/README.md) · [International cases](../centre/README.md) · [Ethics academy](../ethics/README.md)

@@ -84,9 +84,9 @@ def verify():
     for name, expected in BUILD['outputs']().items():
         require((HERE/name).read_bytes() == expected.encode('utf-8'), 'Rebuild '+name)
     rows, tools = BUILD['catalogue']()
-    require(Counter(row['group'] for row in rows) == dict(W=4, S=12, B=22, A=7, I=6, H=2),
+    require(Counter(row['group'] for row in rows) == dict(W=4, S=12, B=22, A=7, I=6, E=6, H=3),
             'Collection counts')
-    require(len({r['path'] for r in rows}) == len({r['code'] for r in rows}) == 53, 'Duplicates')
+    require(len({r['path'] for r in rows}) == len({r['code'] for r in rows}) == 60, 'Duplicates')
     require(set(tools) == {f'T{n:02}' for n in range(1,17)}, 'Tool count')
     for row in rows:
         local(ROOT/'README.md', row['path'])
@@ -106,7 +106,7 @@ def verify():
     require(all(h[1:] in page.ids for h in page.hrefs if h.startswith('#')), 'HTML anchors')
     require(all(r['code'] in page.ids for r in rows[:4]), 'Four embedded weeks')
     print(f'{links} local Markdown links resolved. Four source addresses matched offline.')
-    print('51 cases, two hearings and 16 instrument packages checked. Generated files match.')
+    print('57 cases, three hearings and 16 instrument packages checked. Generated files match.')
 
 
 if __name__ == '__main__':

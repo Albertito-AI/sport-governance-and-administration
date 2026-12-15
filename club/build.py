@@ -9,12 +9,12 @@ ROOT = HERE.parent
 # All non-club files are linked to an existing, checked snapshot. The four
 # new clinics are inside the downloaded file and need no network connection.
 BASE = ('https://github.com/Albertito-AI/sport-governance-and-administration/blob/'
-        '13b3208502c34d4dca3d5bd895fda75c143718f6/')
+        'ebbe47e72b92ff41812a47ba783e8b6b7511aabd/')
 ROLES = dict(C='Chair', S='Secretary', T='Treasurer', O='Event organiser',
              P='Coach', M='Member representative', E='Communications lead')
-GROUPS = {'W': 'Club committee', 'S': 'Decision Room', 'B': 'Book cases',
+GROUPS = {'W': 'Club committee', 'E': 'Ethics seminars', 'S': 'Decision Room', 'B': 'Book cases',
           'A': 'Meridian Games', 'I': 'International cases', 'H': 'Board hearings'}
-MINUTES = {'W': 25, 'S': 25, 'B': 30, 'A': 45, 'I': 50}
+MINUTES = {'W': 25, 'S': 25, 'B': 30, 'A': 45, 'I': 50, 'E': 40}
 # Reading recommendations. Roles refer to the intended learner.
 AUDIENCES = {
     'W': 'SCO TO EM SP'.split(),
@@ -22,13 +22,22 @@ AUDIENCES = {
     'B': 'CS SM CO PS TC PM EM OM PT OS MP ME PM MS ES TC OM OT CS OP MS OM'.split(),
     'A': 'SC CT MC TO TC SM CS'.split(),
     'I': 'SO CE TO MS TC TM'.split(),
-    'H': ['CTOM', 'CSTM'],
+    'E': 'CM PC TM MS CM SE'.split(),
+    'H': ['CTOM', 'CSTM', 'CTOM'],
 }
 CLUB = [
     ('Volunteer handover', 'Record a hall booking, spending limit and deadline so a deputy can take over.', 1),
     ('Matched funding for a grant', 'Price volunteer hours and donated kit without counting the same gift twice.', 3),
     ('Photo permissions and consent', 'Decide which newsletter images can stay in print and online after a withdrawal.', None),
     ('Member retention', 'Check the possible return rates before allocating the spare court hour.', 9),
+]
+ETHICS = [
+    ('Gifts and corruption', 'Refuse a pool donation tied to a vote and decide whether the host ballot can proceed.', 13),
+    ('Conflicts of interest', 'Replace a selector and decide who can explain disputed evidence.', 14),
+    ('Athlete exploitation', 'Test whether a runner can decline sponsor work and compare the cost of pay and volunteering.', 7),
+    ('Whistleblowing and retaliation', 'Correct a training list without revealing a report or prejudging a tutor.', 13),
+    ('Political interference', 'Separate public oversight of a grant from a veto over elected officers.', 11),
+    ('Institutional responsibility', 'Repair a relay record and consider who else might be missing.', 16),
 ]
 INTERNATIONAL = [
     ('Cricket at the Olympics', 'Decide how many seasons a single programme approval can support.', 1),
@@ -72,6 +81,9 @@ def catalogue():
     for n, (topic, task, tool) in enumerate(CLUB, 1):
         path = 'club/'+next(HERE.glob(f'{n:02}-*.md')).name
         add('W', n, path, h1(path), topic, task, tool)
+    for n, (topic, task, tool) in enumerate(ETHICS, 1):
+        path = 'ethics/'+next((ROOT/'ethics').glob(f'{n:02}-*.md')).name
+        add('E', n, path, h1(path), topic, task, tool)
     for n, (cell, brief, aim, ref) in enumerate(table('studio/README.md'), 1):
         name, url = link(cell)
         path = 'studio/'+url
@@ -94,6 +106,8 @@ def catalogue():
         'Allocate courts, pay for bibs and defend the public statement.', 16, 90)
     add('H', 2, 'academy/hearing.md', h1('academy/hearing.md'), 'Meridian Games',
         'Resolve a staffing vote, five eligibility checks and a cash shortfall.', 5, 75)
+    add('H', 3, 'ethics/hearing.md', h1('ethics/hearing.md'), 'Hybrid meetings',
+        'Give all eight delegates a voice while deciding who joins remotely and who risks losing a training clinic.', 8, 60)
     return rows, tools
 
 
@@ -102,7 +116,7 @@ def directory(rows, tools):
         '# Find a sport governance exercise', '',
         '[Club course](README.md) · [Downloadable session planner](Club_finder.html) · '
         '[Textbook and teaching companion](../README.md)', '',
-        'Choose a decision, a reader and a record to take away. These 51 cases and two hearings are distinct activities. '
+        'Choose a decision, a reader and a record to take away. These 57 cases and three hearings are distinct activities. '
         'The same exercise in a different format counts once. The roles suggest who might benefit. The file itself assigns authority.', '',
         'For a short meeting start with W01 to W04. For two groups use one case each and allow five more minutes to exchange decisions. '
         'Ask each group which fact would reverse the other group’s decision.', '',
@@ -113,11 +127,12 @@ def directory(rows, tools):
     ]
     notes = {
         'W': 'Four fictional decisions at a volunteer club. Open the second brief at minute 10 and compare answers at minute 17.',
+        'E': 'In the [ethics academy](../ethics/README.md), record a decision, hear the strongest dissent and respond to new evidence. Use the [fillable workbook](../ethics/Sports_Ethics_Academy.pdf) for the six fictional seminars.',
         'S': 'Use the [25-minute group plan](../studio/facilitator.md) or the ten-minute solo variation. These simulations are fictional.',
         'B': 'Start with the public record and distinguish the invented brief. We suggest ten minutes to read, ten to decide and ten to revisit the decision. Read the [facilitator notes](../teaching/facilitator-notes.md) afterwards.',
         'A': 'Seven fictional seminars. The [chair’s guide](../academy/teaching.md) gives the running order and marking examples.',
         'I': 'Distinguish the historical record from the fictional committee brief. Try the [editorial challenge](../centre/challenge.md) and [research clinic](../centre/research.md) for further practice.',
-        'H': 'Both exercises use fictional rules. Convene six to twelve people and appoint a clerk to preserve each decision.',
+        'H': 'All three exercises use fictional rules. Convene six to twelve people. Follow each file’s instructions for recording the decision. H03 includes an optional [seating exercise](../ethics/Who_gets_the_floor.html).',
     }
     for group, name in GROUPS.items():
         lines.extend(['## '+name, '', notes[group], '', '| Activity and time | Decision | Suggested readers | Tool |',
