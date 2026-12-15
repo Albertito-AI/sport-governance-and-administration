@@ -2,9 +2,13 @@
 
 ## Practitioner companion
 
-Albert Tan  ·  Revised 25 November 2026
+Albert Tan  ·  25 November 2026  ·  T08 corrected 15 December 2026
 
-Download an editable file and save a working copy for your organisation. The examples follow Harbour Sport Federation, Foundry Athletic Club, City Women’s League and Borough Sport Trust in England and Wales. Substitute the governing clauses, grant terms, dates, currency and officers that apply to the decision you are making.
+**Before using T08.** Older copies can show a readiness message when a classification has moved to an empty row. Use the [corrected workbook](T08_event_run_sheet_raci_and_readiness_gates.xlsx) linked here. Check each named gate against its own classification, supporting record and sign-off. A readiness message only sends a file to the promoter for review. Only the authorised person can make the decision. [Recalculate the test cases](../scripts/check_t08.py) with Python and LibreOffice Calc.
+
+For other exercises, match open orders to their fund and week in T05, check that all six weights are supplied in T06 and enter whole people in T09 and T12. Balancing a total cannot establish that the underlying entries are complete.
+
+Download an editable file for your own use. See the [rights notice](../RIGHTS.md) before distributing copies. The examples follow Harbour Sport Federation, Foundry Athletic Club, City Women’s League and Borough Sport Trust in England and Wales. Substitute the governing clauses, grant terms, dates, currency and officers that apply to the decision you are making.
 
 | Tool | Download | What the instrument produces |
 | --- | --- | --- |
