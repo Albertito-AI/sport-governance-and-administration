@@ -9,7 +9,7 @@ ROOT = HERE.parent
 # All non-club files are linked to an existing, checked snapshot. The four
 # new clinics are inside the downloaded file and need no network connection.
 BASE = ('https://github.com/Albertito-AI/sport-governance-and-administration/blob/'
-        'ebbe47e72b92ff41812a47ba783e8b6b7511aabd/')
+        '6e615b6c2e17407486649e6fe904ad4e5b205d32/')
 ROLES = dict(C='Chair', S='Secretary', T='Treasurer', O='Event organiser',
              P='Coach', M='Member representative', E='Communications lead')
 GROUPS = {'W': 'Club committee', 'E': 'Ethics seminars', 'S': 'Decision Room', 'B': 'Book cases',
