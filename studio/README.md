@@ -32,6 +32,10 @@ These twelve fictional simulations give a board, class or club two chances to de
 
 The chapter and tool suggestions are teaching connections. The fictional mandates govern only these simulations. Keep the published book, its edition number, citation and rights separate from this working supplement.
 
+## Take the next step
+
+In the [Meridian Games academy](../academy/README.md), ask when an athlete’s vote can actually change a result. Run seven longer seminars or bring voting, money and access together in [The final five files](../academy/hearing.md).
+
 ## Check or adapt a session
 
 From the repository root run `python3 -BI studio/check.py` and `node studio/test_room.cjs` with Python 3.10+ and Node 18+. Neither command installs packages. The Python check compares each casebook with the data in the offline page. The Node test exercises 108 two-decision paths using simulated browser controls. It cannot assess visual rendering, printing, human judgement or learning outcomes. For an intentional content update, edit the JSON data block in the HTML, run `python3 -BI studio/check.py --render` and review the three regenerated casebooks before rerunning the checks.

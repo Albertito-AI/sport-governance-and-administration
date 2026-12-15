@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Change one fact | Meridian Games</title>
+<style>
+:root{--ink:#142e40;--bg:#f7f6ef;--accent:#006655;--wine:#8e3722;--rule:#c0d1cc;--lime:#f3d084}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;background:var(--bg)}
+main,footer,header{width:min(1120px,92vw);margin:0 auto}
+header,footer{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+header,.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+header strong,.tag{font-weight:730;color:var(--accent);font-size:.78rem;letter-spacing:.085em;text-transform:uppercase}
+h1,h2,h3,p{margin:0 0 .9rem}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.4rem,5vw,4.7rem);margin-top:1.5rem}
+h2{font-size:clamp(1.85rem,3vw,2.7rem)}
+h3{font-size:1.12rem}p{max-width:74ch}
+main>p{margin-bottom:1.6rem}
+.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.45rem;align-items:start}
+nav,.fields{display:grid;gap:.6rem}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--rule);background:white;border-radius:7px;min-height:2.85rem;padding:.68rem .9rem}
+button{cursor:pointer;text-align:left;font-weight:650;line-height:1.35}
+nav button{display:flex;gap:.7em;align-items:baseline}
+nav button span{font-weight:500;font-size:.86rem;font-variant-numeric:tabular-nums}
+button:hover{border-color:var(--accent);background:#e3f3ec}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button[aria-pressed=true] span{color:var(--lime)}
+button.primary{background:var(--accent);color:white}
+button.primary:hover{background:#03463f}
+:focus-visible{outline:3px solid #bd542e;outline-offset:3px}
+.panel{border-radius:14px;background:white;border:1px solid var(--rule);padding:clamp(1.05rem,3vw,2.2rem);min-width:0;overflow-wrap:anywhere}
+.fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));margin-bottom:1.2rem}
+.fields label{display:flex;flex-direction:column;justify-content:space-between}
+label{font-size:.95rem;font-weight:680}
+input,textarea{border-color:#789088;display:block;width:100%;margin-top:.4rem;font-weight:450;background:#f9fbfa}
+input{font-size:1.1rem;font-variant-numeric:tabular-nums}
+textarea{min-height:6em;resize:vertical}
+#prediction{border-left:.3rem solid var(--lime);padding:.2rem 1rem;font-weight:620}
+#out:not(:empty){margin:1.2rem 0 0;background:#eaf4ef;border-radius:8px;padding:1.05rem}
+#out h3{color:#00554b;font-size:1.2rem}
+#out ul{padding-left:1.3rem;margin:.7rem 0}
+#out p:last-child{margin-bottom:0}
+#error{color:var(--wine);font-weight:650}
+#note{margin:1.3rem 0 .25rem}
+small,footer{font-size:.88rem}
+footer{margin:1.7rem auto 0;border-top:1px solid var(--rule);border-bottom:none;padding-bottom:2rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}nav button{font-size:.91rem;padding:.6rem;gap:.35rem}}
+@media print{body{background:white;font-size:10.5pt}nav,button,.noprint,textarea,#note{display:none}.layout{display:block}header,main,footer{width:100%}h1{font-size:1.65rem}h2{font-size:1.35rem}.panel{border:0;padding:0}input{border:0;padding:0;min-height:0}.fields{display:flex;gap:1.5rem;flex-wrap:wrap}.fields label{width:28%}#printnote{white-space:pre-wrap;display:block}footer{font-size:9pt}}
+@media screen{#printnote{display:none}}
+</style>
+</head>
+<body>
+<header><strong>Sport Governance and Administration</strong><span>Meridian Games · Seminar laboratory</span></header>
+<main>
+<h1>Change one fact</h1>
+<p class="noprint">Predict what will change. Test a figure, then defend a decision. These seven experiments use invented rules. The full seminar files explain who may act and who can object.</p>
+<noscript>Use the seven Markdown seminars and their worked keys if JavaScript is unavailable.</noscript>
+<div class="layout">
+<nav id="items" aria-label="Choose an experiment"></nav>
+<section class="panel" aria-labelledby="topic">
+<p id="tag" class="tag"></p>
+<h2 id="topic" tabindex="-1"></h2>
+<p id="context"></p>
+<p id="prediction"></p>
+<div id="fields" class="fields"></div>
+<div class="actions"><button class="primary" type="button" id="calculate">Test these figures</button><button id="example" type="button">Try the next example</button><button id="reset" type="button">Restore opening figures</button></div>
+<p id="error" role="alert"></p>
+<div id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="note"><label for="memo">What would you do? Give a reason and name the person who could challenge it.</label><textarea id="memo" rows="3" maxlength="2500"></textarea><small>Use fictional details. Each seminar keeps a separate note until you close or reload this page. Changing a figure leaves your note in place.</small></div>
+<p id="printnote"></p>
+<button id="print" type="button">Print this experiment</button>
+</section>
+</div>
+</main>
+<footer>Albert Tan Sin Hon · Working teaching supplement · 15 December 2026<br>All situations are fictional. This local file sends no data and writes no records to your browser’s storage. A printed or saved copy is yours to manage.</footer>
+<script id="models">
+'use strict';
+const labs=[
+ {name:'Election',title:'Is the result safe to certify?',intro:'There are 29 papers and 28 voters. One paper is extra. B and A together have 22 votes. C has five and two papers are blank. A majority requires more than half the votes for candidates. If no one wins, the top two go to a run-off. The panel must repeat the round if the four possible exclusions lead to different orders.',
+ ask:'Move one vote from B to A. Can the panel avoid repeating the first ballot?',fields:[['Votes for A',12,15]],examples:[[14],[15],[13],[12]],
+ run([a]){
+   const totals=[a,22-a,5,2],labels=['A','B','C','a blank'];
+   const rows=totals.map((count,i)=>{
+     const votes=totals.slice(0,3).map((v,j)=>v-Number(i===j));
+     const required=Math.floor(votes.reduce((x,y)=>x+y)/2)+1;
+     const order=votes[0]>=required?'Certify A':'Run-off between A and B';
+     return {votes,required,order,line:'Exclude '+labels[i]+' → '+votes.join(' / ')+' for A, B, C. Need '+required+'. '+order+'.'};
+   });
+   const action=rows.every(t=>t.order===rows[0].order)?rows[0].order:'Repeat the whole round';
+   return {action,rows,detail:rows.map(r=>r.line),limit:'All four histories are possible. Counting rows gives no probability for any history. Investigate the surplus in every case.'};
+ }},
+ {name:'Integrity',title:'What did the second bundle prove?',intro:'The hotel billed 5,900 credits. The first set of certificates supports 5,140. The remaining four B codes cost 90 each and four C codes cost 100 each. The late bundle contains B13, B15, B16, C15, C16 and C17. The first set already covers B01–B14 and C01–C16. Process the first k entries in that order.',
+ ask:'Which entry is the first to change the amount? Does it tell you whether a bribe was requested?',fields:[['Entries processed',0,6]],examples:[[0],[6],[5],[1],[2]],
+ run([k]){
+   const added=['B13','B15','B16','C15','C16','C17'].slice(0,k);
+   const unique=[...new Set(added)].filter(s=>Number(s.slice(1))>(s[0]==='B'?14:16));
+   const more=unique.reduce((total,s)=>total+(s[0]==='B'?90:100),0),pay=5140+more,hold=5900-pay;
+   return {action:'Pay '+pay+' credits. Hold '+hold+'.',pay,hold,unique,detail:['Entries processed · '+(added.join(', ')||'none'),'New room-nights · '+(unique.join(', ')||'none'),'Increase in supported charges · '+more+' credits'],limit:'Keep the identity of the source out of the payment schedule. A certificate can support occupancy while leaving a request for personal payment unresolved.'};
+ }},
+ {name:'Athlete voice',title:'When does one vote count?',intro:'North and South each have four votes. Islands has two. Athletes have one. Each bloc votes as a unit. At least the threshold must support the motion. Hold the three regions fixed, then switch the athlete vote. A change from defeat to passage is one decisive configuration.',
+ ask:'Find a threshold where the athlete can make a difference. Can the same rule also make an unpopular fee harder to repeal?',fields:[['Votes needed',1,11]],examples:[[6],[7],[9],[11]],
+ run([quota]){
+   const weights=[4,4,2],names=['North','South','Islands'];
+   const rows=Array.from({length:8},(_,mask)=>{
+     const yes=weights.reduce((v,w,i)=>v+((mask>>i)&1)*w,0);
+     const who=names.filter((s,i)=>mask&(1<<i)).join(' + ')||'No region';
+     return {yes,who,critical:yes<quota&&yes+1>=quota};
+   }).sort((a,b)=>a.yes-b.yes);
+   const count=rows.filter(x=>x.critical).length;
+   return {action:count+' of 8 regional configurations are decisive for the athlete',count,rows,detail:rows.map(x=>x.who+' · '+x.yes+' → '+(x.yes+1)+' · '+(x.critical?'outcome changes':x.yes>=quota?'passes either way':'fails either way')),limit:'This is a count of possibilities. It cannot measure persuasion or the likelihood of any coalition.'};
+ }},
+ {name:'Cash flow',title:'Will the officials be paid on time?',intro:'Start with 1,800 credits. Allow 600 for the venue and an optional 300 for a broadcast on day 1. Pay 750 on day 2, 800 on day 4 and 350 on day 5. The sponsor owes 1,200 credits. Part can clear before the day 4 bill. The balance and 700 of fees clear on day 6. The board requires 150 after each payment. No overdraft.',
+ ask:'Find the smallest early receipt that preserves the floor, then change only the broadcast decision.',fields:[['Early sponsor credits',0,1200],['Broadcast order (0 no, 1 yes)',0,1]],examples:[[1200,1],[0,0],[800,0],[850,0],[1150,1]],
+ run([early,order]){
+   let balance=1800;
+   const daily=[-600-300*order,-750,0,early-800,-350,1900-early].map(change=>balance+=change);
+   const low=Math.min(...daily),first=daily.findIndex(v=>v<0);
+   const action=low<0?'Payment gap on day '+(first+1):low<150?'Bills covered, minimum breached':'Minimum maintained';
+   return {action,daily,low,first,detail:['Forecast after days 1 to 6 · '+daily.join(' / ')+' credits','Lowest forecast · '+low+' credits','Minimum early receipt for this order · '+(850+300*order)+' credits'],limit:'A negative forecast records missing funds. A positive final balance cannot cure lateness. At a projected breach suspend new commitments and convene the board. Seek immediate independent advice if an existing payment is at risk.'};
+ }},
+ {name:'Host city',title:'Which budget did the Games meet?',intro:'The package spent 430,000 against 450,000. It includes a 30,000 transfer to public transit, which paid outside suppliers 65,000. Parks paid 95,000. Subtract the parks work that would have happened anyway. Add any further unique external cost. A certified total over 500,000 triggers a hearing.',
+ ask:'Keep the package unchanged. How much ordinary parks work would put total extra spending exactly at the threshold?',fields:[['Parks baseline in credits',0,95000],['Additional city cost in credits',0,100000]],examples:[[60000,0],[45000,20000],[80000,20000],[45000,15000]],
+ run([base,other]){
+   const total=430000-30000+65000+95000-base+other,excess=total-500000;
+   return {action:excess>0?'Hearing required on certification':'No hearing under this threshold',total,excess,detail:['Package headroom · 20,000 credits','Additional public spending · '+total+' credits','Amount '+(excess>=0?'above':'below')+' the threshold · '+Math.abs(excess)+' credits','Break-even parks baseline · '+(60000+other)+' credits'+(60000+other>95000?' (exceeds the parks bill)':'')],limit:'The baseline depends on what the contracts establish. Never adjust it simply to get below the hearing threshold.'};
+ }},
+ {name:'Automated review',title:'Who bears the errors?',intro:'In a 1,000-file trial, 8 of 800 eligible portal applicants were flagged. Change the flagged count among 100 eligible paper applicants. Of 100 ineligible people, five were cleared in error, including three of 20 paper applicants. Require at least 97% accuracy and at most 3% wrongful flags per eligible group. Separately, two people check 24 live files, eight minutes each, in 90 minutes plus any extension.',
+ ask:'Can the trial pass while the human queue still overruns? Change the error count and the extension separately.',fields:[['Eligible paper files flagged',0,100],['Extra minutes per reviewer',0,10]],examples:[[12,0],[12,6],[3,0],[3,6]],
+ run([wrong,extra]){
+   const correct=1000-(8+wrong+5),pass=correct>=970&&wrong<=3;
+   const capacity=2*Math.floor((90+extra)/8),left=Math.max(0,24-capacity);
+   return {action:(pass?'Trial thresholds met':'Trial thresholds missed')+' · '+left+' unfinished',pass,correct,capacity,left,detail:['Correct overall · '+correct+' of 1,000 ('+(correct/10).toFixed(1)+'%)','Wrongly flagged among eligible · portal 1%, paper '+wrong+'%','Eligible among flagged paper files · '+wrong+' of '+(wrong+17)+' ('+(100*wrong/(wrong+17)).toFixed(1)+'%)','Whole files two people can complete · '+capacity],limit:'The trial concerns review order. A person still decides eligibility. Preserve places for unfinished files and give applicants a route to correct the record.'};
+ }},
+ {name:'Board independence',title:'How many new seats would suffice?',intro:'Eight directors remain in office. At least one quarter must qualify as independent under the federation’s own test. Each new seat is filled with a qualifying director. No one leaves. Only the members can enlarge the board. Vary the seat limit to test a proposed charter amendment.',
+ ask:'If only one current director qualifies, would one more do? Recalculate the denominator every time.',fields:[['Qualifying directors now',0,8],['Maximum board size',8,12]],examples:[[2,10],[1,10],[1,9],[0,10]],
+ run([inside,cap]){
+   const need=Math.max(0,Math.ceil((8-4*inside)/3)),fits=8+need<=cap;
+   return {action:need===0?'Already meets the minimum':fits?'Qualifying additions needed · '+need:'No solution within the seat limit',need,fits,detail:Array.from({length:cap-7},(_,k)=>k+' added · '+(inside+k)+' of '+(8+k)+' · '+(4*(inside+k)>=8+k?'meets minimum':'below minimum')),limit:'Each new qualifying director increases both counts. Classification needs evidence. Satisfying a single percentage cannot certify another organisation’s code.'};
+ }}
+];
+</script>
+<script id="interface">
+'use strict';
+const el=id=>document.getElementById(id);
+const create=(tag,text)=>{const item=document.createElement(tag);item.textContent=text;return item;};
+const progress=labs.map(l=>({values:l.examples[0].map(String),example:0,memo:'',shown:false}));
+const menu=[];
+let index=0;
+const number=i=>String(i+1).padStart(2,'0');
+function clearOutput(){
+  progress[index].shown=false;
+  el('out').replaceChildren();
+  el('error').textContent='';
+}
+function calculate(){
+  clearOutput();
+  const lab=labs[index],attempt=progress[index];
+  const values=attempt.values.map(Number);
+  const bad=lab.fields.findIndex(([,lo,hi],i)=>!/^\d+$/.test(attempt.values[i])||values[i]<lo||values[i]>hi);
+  if(bad!==-1){
+    const [name,lo,hi]=lab.fields[bad];
+    el('error').textContent=name+' · Enter a whole number from '+lo+' to '+hi+'.';
+    el('fields').children[bad].querySelector('input').focus();
+    return false;
+  }
+  const result=lab.run(values);
+  const list=create('ul','');
+  result.detail.forEach(line=>list.append(create('li',line)));
+  el('out').replaceChildren(create('h3',result.action),list,create('p',result.limit));
+  attempt.shown=true;
+  return true;
+}
+function display(i,focus){
+  index=i;
+  const lab=labs[i],attempt=progress[i];
+  menu.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  el('tag').textContent='Experiment '+number(i)+' / 07';
+  el('topic').textContent=lab.title;
+  el('context').textContent=lab.intro;
+  el('prediction').textContent=lab.ask;
+  el('memo').value=attempt.memo;
+  el('printnote').textContent=attempt.memo;
+  el('fields').replaceChildren();
+  lab.fields.forEach(([name,lo,hi],pos)=>{
+    const label=create('label',name+' · '+lo+'–'+hi);
+    const field=document.createElement('input');
+    field.type='number';field.min=String(lo);field.max=String(hi);field.step='1';
+    field.inputMode='numeric';field.value=attempt.values[pos];
+    field.addEventListener('input',()=>{attempt.values[pos]=field.value;clearOutput();});
+    field.addEventListener('keydown',event=>{if(event.key==='Enter')calculate();});
+    label.append(field);el('fields').append(label);
+  });
+  if(attempt.shown)calculate();else clearOutput();
+  if(focus)el('topic').focus();
+}
+function preset(next){
+  const a=progress[index],lab=labs[index];
+  a.example=next?(a.example+1)%lab.examples.length:0;
+  a.values=lab.examples[a.example].map(String);
+  a.shown=false;display(index,false);
+  el('fields').children[0].querySelector('input').focus();
+}
+labs.forEach((lab,i)=>{
+  const b=create('button','');b.type='button';
+  b.append(create('span',number(i)),lab.name);
+  b.addEventListener('click',()=>display(i,true));
+  menu.push(b);el('items').append(b);
+});
+el('calculate').addEventListener('click',calculate);
+el('reset').addEventListener('click',()=>preset(false));
+el('example').addEventListener('click',()=>preset(true));
+el('memo').addEventListener('input',()=>{
+  progress[index].memo=el('memo').value;
+  el('printnote').textContent=el('memo').value;
+});
+el('print').addEventListener('click',()=>{if(calculate())window.print();});
+display(0,false);
+</script>
+</body>
+</html>
