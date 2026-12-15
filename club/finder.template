@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Find a decision | Sport Governance and Administration</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#112f43;--teal:#006153;--sky:#d9eee8;--chalk:#f4f5f1;--rule:#c5d1d0;--rust:#8d361e}
+body{margin:0;color:var(--navy);background:var(--chalk);font:1rem/1.52 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(73rem,92%);margin:auto}
+h1,h2,h3,h4,p{margin:0 0 .72rem}
+h1,h2,h3{font:700 1.38rem/1.18 Georgia,serif;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.5rem)}
+h2{font-size:1.9rem}
+header{background:var(--navy);color:white;border-top:.4rem solid #e1ab53;padding:1.7rem 0 1.35rem}
+header p{max-width:68ch}
+a{color:var(--teal);text-decoration-thickness:.09em;text-underline-offset:.16em}
+a:hover{color:var(--rust)}
+header a,header a:hover{color:#ffda90}
+nav{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
+.tag{font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em}
+header .tag{color:#ade5da}
+select,input,button{font:inherit;color:inherit;background:white;border:1px solid #637779;border-radius:.38rem;min-height:2.85rem;padding:.45rem .7rem;max-width:100%}
+input,select{width:100%;display:block;margin-top:.28rem}
+label{font-weight:650;display:block;min-width:0}
+button{cursor:pointer;color:white;background:var(--teal);border-color:var(--teal);font-weight:650}
+button:hover{background:#003f39;color:white}
+button[aria-pressed=true],button.minor{color:var(--navy);background:white;border-color:var(--teal)}
+button:disabled{background:#eff2ef;color:#4e6267;cursor:default;border-color:var(--rule)}
+:focus-visible{outline:3px solid #b34818;outline-offset:4px}
+header :focus-visible{outline-color:#ffe89c}
+#find, .brief, #agenda, #course{scroll-margin:1rem}
+#find{padding:1.5rem 0}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1.25fr .95fr auto;gap:.8rem;align-items:end}
+#agenda{background:var(--sky);border-left:.35rem solid var(--teal);padding:1.25rem;margin-bottom:1.75rem}
+.row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#agenda ol{padding-left:1.4rem;margin:.5rem 0}
+#agenda li{margin-bottom:.5rem}
+#agenda h2{margin:0}
+#total{font-size:1.1rem;font-weight:750;color:var(--teal)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:1rem 0}
+article,.brief{background:white;padding:1.25rem;border:1px solid var(--rule);border-radius:.5rem}
+article{display:flex;flex-direction:column;min-width:0;border-top:.25rem solid var(--teal)}
+article .tag,.brief .tag{color:var(--rust)}
+article p{font-size:.94rem}
+article button{margin-top:auto;align-self:flex-start}
+.topic{font-weight:700}
+small{display:block;font-size:.91rem;max-width:82ch}
+details{margin:1rem 0;border-top:1px solid var(--rule);padding:.75rem 0 0}
+summary{font-weight:700;cursor:pointer;color:var(--teal);padding:.5rem .15rem}
+#course{margin:2.5rem auto 1.5rem;max-width:48rem}
+.brief{margin:1.25rem auto;padding:clamp(1rem,4vw,2.5rem)}
+.brief h3{font-size:1.8rem}
+.brief h4{font-size:1.09rem;margin:1.3rem 0 .35rem}
+.brief:target{box-shadow:inset 0 .35rem var(--teal)}
+footer{padding:1rem 0 2.5rem;border-top:1px solid var(--rule)}
+[hidden]{display:none!important}
+@media(max-width:60rem){.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:36rem){.filters{grid-template-columns:1fr}article button{width:100%}#agenda{padding:.9rem}h2{font-size:1.6rem}}
+@media print{
+@page{margin:16mm}
+body,header,#agenda{background:white;color:#111}
+.wrap{width:100%}header{padding:.5rem 0}header h1{font-size:22pt}
+header p:not(.tag),nav,button,#find,#matches,#tools,#course,footer{display:none}
+#agenda{border:none;margin:1rem 0;padding:0}
+header .tag,#total{color:#222}
+a{color:inherit;text-decoration:none}
+#list a[href^="https"]::after{content:attr(href);display:block;font:9pt monospace;overflow-wrap:anywhere}
+li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<p class="tag">Sport Governance and Administration · Albert Tan Sin Hon</p>
+<h1>Find a decision.</h1>
+<p>Choose from 51 cases and two board hearings. Plan a meeting, or start with a volunteer club facing a Saturday hall booking that nobody can confirm.</p>
+<nav aria-label="Quick links"><a href="#W01">Play the first week</a><a href="#course">All four club weeks</a><a id="toolnav" href="#tools" hidden>16 editable tools</a></nav>
+</div></header>
+<main class="wrap">
+<noscript><p>Filtering and planning need JavaScript. All four club weeks are available below without it.</p></noscript>
+<section id="find" hidden>
+<h2>What needs deciding?</h2>
+<div class="filters">
+<label>Find words or a code<input id="q" type="search" placeholder="e.g. vote, grant, W03" autocomplete="off"></label>
+<label>Suggested reader<select id="role"><option value="">Any reader</option></select></label>
+<label>Collection<select id="group"><option value="">All collections</option></select></label>
+<label>Time per activity<select id="time"><option value="">Any length</option></select></label>
+<button class="minor" id="reset">Clear filters</button>
+</div>
+</section>
+<section id="agenda" hidden>
+<div class="row"><h2>Meeting plan</h2><span id="total" role="status" aria-atomic="true"></span></div>
+<ol id="list"></ol>
+<p id="transfer">Add one activity or pair two. A pair includes five minutes to compare decisions. Your choices stay here when you change filters.</p>
+<div class="row"><button id="print" disabled>Print plan</button><button id="clear" class="minor" disabled>Clear plan</button></div>
+</section>
+<section id="matches" hidden>
+<div class="row"><h2 id="count" role="status" aria-atomic="true"></h2><a href="#agenda">Go to plan</a></div>
+<small>W01 to W04 open inside this file. Other cases, tools and sources open online. Allow 30 minutes for a book case, ten each to read, decide and reconsider. The Decision Room also offers a short solo format. Reader suggestions confer no authority.</small>
+<p id="none" hidden>No matches. Try a shorter search or clear the filters.</p>
+<div id="cards"></div>
+<a href="#find">Change filters</a>
+</section>
+<details id="tools" hidden><summary>All 16 editable tools · online</summary><ul id="inventory"></ul></details>
+<section id="course">
+<h2>The first 30 days on a club committee</h2>
+<p>Use a sheet of paper. Make a decision before opening the next brief. Swap records after the change and see whether someone else could carry out your instructions. Harbour Rovers, its rules and its records are fictional. Use invented details only.</p>
+<nav aria-label="Jump to a clinic"><a href="#W01">1 · Handover</a><a href="#W02">2 · Grant</a><a href="#W03">3 · Images</a><a href="#W04">4 · Returns</a></nav>
+@@CLINICS@@
+</section>
+</main>
+<footer class="wrap">
+<p>Working teaching supplement · 15 December 2026 · Albert Tan Sin Hon, programme director. OpenAI Codex assisted with the materials and software. No endorsement by the cited bodies is implied. Use your own rules and obtain appropriate advice for actual decisions.</p>
+<small>The finder has no account, analytics or save service. Print a plan before closing the page. Links to earlier teaching files use a fixed GitHub revision. © 2026 Albert Tan. All rights reserved.</small>
+</footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script id="planner">
+'use strict';
+const db=JSON.parse(document.getElementById('data').textContent);
+const byId=id=>document.getElementById(id);
+const make=(tag,text,style)=>{
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  if(style) el.className=style;
+  return el;
+};
+const anchor=(label,url)=>{
+  const a=make('a',label); a.href=url; return a;
+};
+const activity=r=>anchor(r.code+' · '+r.title,r.group==='W'?'#'+r.code:db.base+r.path);
+const toolLink=k=>anchor(k+' · '+db.tools[k][0],db.base+db.tools[k][1]);
+const plan=[];
+function option(id,value,label){
+  const o=make('option',label);o.value=String(value);byId(id).append(o);
+}
+for(const role of db.roles) option('role',role,role);
+for(const [g,label] of Object.entries(db.groups)) option('group',g,label);
+for(const t of [...new Set(db.rows.map(r=>r.minutes))].sort((a,b)=>a-b)) option('time',t,'Up to '+t+' min');
+for(const k of Object.keys(db.tools)){
+  const li=make('li');li.append(toolLink(k),' · '+db.tools[k][2]);byId('inventory').append(li);
+}
+const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const deck=db.rows.map(r=>{
+  const card=make('article');
+  const title=make('h3');title.append(activity(r));
+  card.append(make('p',db.groups[r.group]+' · '+r.minutes+' min','tag'),title,
+    make('p',r.topic,'topic'),make('p',r.task),make('p',r.roles.join(' · ')));
+  if(r.tool){
+    const p=make('p');p.append(toolLink(r.tool));card.append(p);
+  }
+  const button=make('button');
+  button.addEventListener('click',()=>{
+    const i=plan.indexOf(r);
+    if(i!==-1) plan.splice(i,1);
+    else if(plan.length<2) plan.push(r);
+    updatePlan();
+  });
+  card.append(button);byId('cards').append(card);
+  const words=normal([r.code,r.title,r.topic,r.task,r.tool,...r.roles,db.groups[r.group],
+    r.tool?db.tools[r.tool][0]:''].join(' '));
+  return {r,words,button,card};
+});
+function updatePlan(){
+  let sum=0;
+  const list=byId('list'); list.textContent='';
+  for(const r of plan){
+    sum+=r.minutes;
+    const item=make('li');
+    item.append(activity(r),' · '+r.minutes+' min. '+r.task);
+    list.append(item);
+  }
+  const pair=plan.length===2;
+  if(pair) sum+=5;
+  byId('transfer').textContent=pair?
+    'Compare for five minutes. Which rule travels to the second case? Give one fact that would reverse the decision and one power that belongs to somebody else.':
+    plan.length?'Before opening the change, write down who can decide and by when. Add another activity for a five-minute comparison.':
+    'Add one activity or pair two. A pair includes five minutes to compare decisions. Changing filters keeps your choices.';
+  byId('total').textContent=plan.length?sum+' minutes · '+plan.map(r=>r.code).join(' + '):'No activities selected';
+  byId('clear').disabled=byId('print').disabled=!plan.length;
+  for(const {r,button} of deck){
+    const chosen=plan.includes(r);
+    button.disabled=pair&&!chosen;
+    button.textContent=chosen?'Remove '+r.code:pair?'Plan full':'Add '+r.code+' to plan';
+    button.setAttribute('aria-pressed',String(chosen));
+  }
+}
+function filter(){
+  const terms=normal(byId('q').value).split(' ');
+  const role=byId('role').value, group=byId('group').value, limit=Number(byId('time').value);
+  let count=0;
+  for(const {r,card,words} of deck){
+    const ok=(!role||r.roles.includes(role))&&(!group||group===r.group)&&
+      (!limit||r.minutes<=limit)&&terms.every(t=>words.includes(t));
+    card.hidden=!ok;
+    if(ok) count++;
+  }
+  byId('count').textContent=count+(count===1?' activity':' activities');
+  byId('none').hidden=count!==0;
+}
+for(const key of ['role','group','time']) byId(key).addEventListener('change',filter);
+byId('q').addEventListener('input',filter);
+byId('reset').addEventListener('click',()=>{
+  for(const key of ['q','role','group','time']) byId(key).value='';
+  filter();byId('q').focus();
+});
+byId('clear').addEventListener('click',()=>{plan.length=0;updatePlan();byId('q').focus();});
+byId('print').addEventListener('click',()=>window.print());
+updatePlan();filter();
+for(const key of ['find','agenda','matches','tools','toolnav']) byId(key).hidden=false;
+</script>
+</body>
+</html>

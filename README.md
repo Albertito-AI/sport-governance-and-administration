@@ -14,6 +14,8 @@ A federation can approve an event while the clinician withholds clearance, the s
 
 | Start here | What you can do |
 | --- | --- |
+| [The first 30 days on a club committee](club/README.md) | Start with [Saturday’s missing hall booking](club/01-handover.md). Run four 25-minute meetings, fill in the [16-page workbook](club/Club_Committee_Workbook.pdf) and ask a fresh reader to [test the decisions on day 30](club/review.md). |
+| [Find an exercise by decision](club/directory.md) | Browse 51 cases, two board hearings and 16 editable tools. Download the [case finder](club/Club_finder.html) to filter by reader, collection or time and print a plan for one or two activities. |
 | [International Sports Governance research and teaching centre](centre/README.md) | Test [six headlines](centre/challenge.md), teach from [six international case files](centre/International_Sports_Governance.pdf) and [reproduce the rugby ballot and World Cup prize studies](centre/studies.md). |
 | [Meridian Games academy](academy/README.md) | Run [seven seminars](academy/Meridian_Games_Seminars.pdf), [change one fact](academy/Change_one_fact.html) in a vote or budget, then put the committee through [a 75-minute hearing](academy/hearing.md). |
 | [The Decision Room workshop booklet](studio/Sport_Governance_Decision_Room.pdf) | Print the 12 committee briefs, cut out the role cards and keep the worked decisions with the chair. The board hearing begins on page 29. |
