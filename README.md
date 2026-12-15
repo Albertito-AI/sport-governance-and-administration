@@ -14,6 +14,7 @@ A federation can approve an event while the clinician withholds clearance, the s
 
 | Start here | What you can do |
 | --- | --- |
+| [The Decision Room workshop booklet](studio/Sport_Governance_Decision_Room.pdf) | Print the 12 committee briefs, cut out the role cards and keep the worked decisions with the chair. The board hearing begins on page 29. |
 | [22 case exercises](cases/README.md) | Work from an official decision, receive a new brief and defend your choice when a fact changes. Six simulations cross departmental boundaries. |
 | [16 editable practitioner instruments](tools/README.md) | Take a scheme of delegation, restricted-cash ledger, rights inventory, event run-sheet, safeguarding referral route or appeal order into a real meeting. |
 | [Deploying AI agents](practice/deploying-agents.md) | Set a delegated task and test it against the unaided workflow. Identify who owns exceptions, warrants action and hears an appeal. |

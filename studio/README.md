@@ -9,6 +9,7 @@ These twelve fictional simulations give a board, class or club two chances to de
 ## Start now
 
 - **On GitHub**, open any of the three casebooks below. Expand one role card at a time, record your decision and open its consequence. The second brief and worked answers stay folded until requested.
+- **In print**, use the [30-page workshop booklet](Sport_Governance_Decision_Room.pdf). Print the selected case single-sided. Separate the role cards on the odd page and keep the next page for the chair. The blank decision sheet is on page 27. Use pages 29 and 30 for the full board hearing.
 - **Offline**, open [Decision_Room.html](Decision_Room.html), use GitHub's Download raw file control and open the saved HTML file in a browser. No account or installation is needed to play. Choose a case and make two decisions. Write, revise and print a minute or save a text record before leaving. The app makes no network calls. Your notes are kept in the page until you leave the case or reload. Use fictional notes only. A saved or printed copy is yours to manage.
 - **With a group**, use the [facilitator guide](facilitator.md), [decision sheet](record.md), [review rubric](assessment.md), [comparison readings](sources.md) and [three linked emergencies](capstone.md). The Markdown materials work without scripts. All teaching materials are in English.
 
