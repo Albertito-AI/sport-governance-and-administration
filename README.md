@@ -14,6 +14,7 @@ A federation can approve an event while the clinician withholds clearance, the s
 
 | Start here | What you can do |
 | --- | --- |
+| [International Sports Governance research and teaching centre](centre/README.md) | Test [six headlines](centre/challenge.md), teach from [six international case files](centre/International_Sports_Governance.pdf) and [reproduce the rugby ballot and World Cup prize studies](centre/studies.md). |
 | [Meridian Games academy](academy/README.md) | Run [seven seminars](academy/Meridian_Games_Seminars.pdf), [change one fact](academy/Change_one_fact.html) in a vote or budget, then put the committee through [a 75-minute hearing](academy/hearing.md). |
 | [The Decision Room workshop booklet](studio/Sport_Governance_Decision_Room.pdf) | Print the 12 committee briefs, cut out the role cards and keep the worked decisions with the chair. The board hearing begins on page 29. |
 | [22 case exercises](cases/README.md) | Work from an official decision, receive a new brief and defend your choice when a fact changes. Six simulations cross departmental boundaries. |

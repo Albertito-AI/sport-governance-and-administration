@@ -32,6 +32,10 @@ Read each real case on its own terms. Use the [16 practitioner instruments](../t
 
 The full sequence takes **six hours and 30 minutes** before breaks. For a shorter course, pair 01 with 03 on voting power, 02 with 06 on evidence and correction, and 04 with 05 on the meaning of a financial figure. Use 07 to make each group identify the limits of a comparison across jurisdictions.
 
+## From the committee room to the public record
+
+Try the [international cases](../centre/README.md). Pair the athlete vote with [the Rugby World Cup host ballot](../centre/02-federation.md), or compare the event budget with [the football prize schedule](../centre/06-prizes.md). Each file separates the historical record from the invented exercise.
+
 ## Evidence and status
 
 Each seminar links directly to comparison readings, with pinpoints and questions about their limits. [Verification notes](verification.md) explain the numerical checks and their scope. All seven seminars can be completed in Markdown without running any software. Internal checks cannot establish learning outcomes. External evaluation is still needed.
