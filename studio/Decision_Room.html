@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>The Decision Room | Sport Governance and Administration</title>
+<style>
+:root{--ink:#162f39;--green:#006655;--paper:#f7f6f1;--pale:#e9f3ee;--edge:#c8d5d1;--red:#91381f;--sun:#ffda90}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:1.02rem/1.56 system-ui,sans-serif;margin:0;padding:0 4vw 2rem}
+header,main,footer{max-width:970px;margin:auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:1.2rem 0;gap:.6rem;border-bottom:1px solid var(--edge)}
+header strong,small,.tag{font-size:.8rem;font-weight:730;letter-spacing:.065em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p{margin:0 0 .85rem}
+h1,h2{font:normal clamp(2rem,4vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.45rem,3vw,2.15rem)}
+h3{font-size:1.1rem}p{max-width:76ch}
+main{padding:2rem 0 1rem}footer{border-top:1px solid var(--edge);font-size:.88rem;padding-top:1.25em}
+button,textarea{font:inherit}
+button{line-height:1.4;min-height:46px;padding:.7rem 1rem;text-align:left;color:var(--ink);background:white;border:1px solid var(--edge);border-radius:8px;cursor:pointer}
+button:hover,summary:hover{border-color:var(--green);color:var(--green);background:var(--pale)}
+:focus-visible{outline:3px solid #be4c18;outline-offset:3px}
+#view:focus{outline:0}
+.strong{color:white;background:var(--green);border-color:var(--green);font-weight:670}
+.intro{background:var(--ink);color:white;border-radius:14px;padding:clamp(1.25rem,4vw,2.5rem);margin-bottom:1.75rem}
+.intro small{color:var(--sun);display:block;margin-bottom:.75rem}
+.intro p{color:#e1eeec}
+.grid,.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:1em 0 2em}
+.tile{padding:1.12rem;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.tile span{color:var(--red);font-weight:720;font-size:.78rem}
+.tile strong{font:normal 1.35rem/1.2 Georgia,serif}
+.tile em{font-size:.88rem;font-style:normal}
+.small{font-size:.92rem}
+.box,details{padding:1rem 1.22rem;border-radius:9px;border:1px solid var(--edge);background:white;margin:.85rem 0 1.2rem}
+.voices details{margin:0}
+.notice{background:var(--pale);border-left:4px solid var(--green)}
+.change{background:#fff0d7;border-left:4px solid var(--red)}
+.change .tag{color:var(--red)}
+.box>:last-child,details>:last-child,.intro>:last-child{margin-bottom:0}
+summary{cursor:pointer;font-weight:680}
+details[open] summary{margin-bottom:.75rem}
+.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:1.2rem}
+.pick{display:flex;gap:12px;width:100%;margin:.62em 0}
+.pick strong{color:var(--green)}
+textarea{width:100%;margin:.6rem 0 .3rem;padding:1rem;color:var(--ink);background:white;border:1px solid #59727a;border-radius:7px;min-height:7em;resize:vertical}
+label{font-weight:660;display:block;margin-top:1.1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.how{max-width:74ch}
+@media print{body{background:white;font-size:11pt;padding:0}.intro{background:white;color:var(--ink);padding:0}.intro p,.intro small{color:var(--ink)}button,textarea,label,.noprint,header div{display:none}details,.box,.tile{break-inside:avoid}summary{list-style:none}.voices{display:block}.grid{display:none}main{padding:1em 0}.voices details{margin-bottom:.35rem}}
+</style>
+<header><strong>Sport Governance and Administration</strong><div><button id="home" type="button">All 12 cases</button></div></header>
+<main id="view" tabindex="-1"><h1>The Decision Room</h1><p>Save this HTML file on your device and open it in a browser with JavaScript enabled. The accompanying Markdown casebooks work without scripts.</p></main>
+<footer>Albert Tan Sin Hon · The Decision Room · Companion for review · 15 December 2026<br>Fictional exercises. Use the stated rules only for this session. Use fictional notes and keep personal or confidential information out. No analytics, storage or network requests. Reloading clears the session. Printing or downloading creates a copy on your device.</footer>
+<script type="application/json" id="cases">
+[
+  {
+    "id": "S01",
+    "theme": "Related-party procurement",
+    "title": "Who chose the length of the oars?",
+    "sport": "Rowing",
+    "level": "Club",
+    "aim": "Trace a conflict back to the specification and decide whether a fresh panel can repair the process.",
+    "brief": "A Uruguayan rowing club needs twelve pairs of sculls for a beginners’ course. A workshop owned by the treasurer’s sister offers all twelve for 204,000 pesos. Its rival quotes 216,000. The treasurer declares the relationship at bid opening and leaves the room. A coach asks who wrote the dimensions in the invitation.",
+    "mandate": "Three independent committee members must approve any order. They may spend 225,000 pesos including hire. Related suppliers may compete on equal published terms. The panel must award, reopen or cancel by Friday at 16.00 before signing.",
+    "voices": [
+      [
+        "Treasurer",
+        "I supplied the dimensions last month. I never saw the other price."
+      ],
+      [
+        "Novice representative",
+        "We have already paid for travel. Could we borrow equipment for the opening weekend?"
+      ],
+      [
+        "Workshop rival",
+        "I priced a custom fitting. Did every bidder have to supply it?"
+      ]
+    ],
+    "first": [
+      [
+        "Restrict circulation and retrieve the drafting record.",
+        "You preserve the trail. Name someone to check equipment availability while the clock runs."
+      ],
+      [
+        "Have three fresh readers rank the published bids anonymously.",
+        "Anonymity may limit favouritism in scoring. A biased specification would still shape both prices."
+      ],
+      [
+        "Propose excluding the family workshop and using the rival.",
+        "You remove one interest but may still pay for an unnecessary fitting. Identify authority for exclusion."
+      ]
+    ],
+    "change": "On Friday at noon the coach confirms the treasurer specified a fitting stocked only by the family workshop. Standard fittings work. An independent club offers equivalent sculls for 9,000 pesos for the weekend.",
+    "second": [
+      [
+        "Reopen on neutral terms and hire for the weekend.",
+        "Training continues, leaving 216,000 pesos for purchase. The earlier quotes cannot bind the new competition."
+      ],
+      [
+        "Reopen without hiring and postpone the course.",
+        "The whole budget remains available. Identify who bears the travel loss and who can offer redress."
+      ],
+      [
+        "Ask both original bidders for an immediate discount.",
+        "Lower prices alone cannot bring back suppliers deterred by the original specification."
+      ]
+    ],
+    "minute": "At 15.00 the three independent members voted to reopen and approve hire. The secretary will verify the hire terms before signing. The purchase ceiling falls to 216,000 pesos. On Saturday at 10.00 the coach will publish the functional requirement and invitation. A separate club reviewer will hear supplier objections before any purchase.",
+    "dissent": "Postpone if written hire terms add delivery charges that leave too little for a credible purchase.",
+    "transfer": "Would a donation of twelve pairs settle the issue if the donor required an exclusive maintenance contract?",
+    "answer": "Price the maintenance commitment over its full term. The panel must check authority, alternatives and the donor’s interests before accepting a condition that locks out competitors."
+  },
+  {
+    "id": "S02",
+    "theme": "Athlete agenda power and language access",
+    "title": "Which motion did the players support?",
+    "sport": "Para badminton",
+    "level": "Federation",
+    "aim": "Separate the right to place an issue on the agenda from permission to vote on a particular text.",
+    "brief": "A regional para badminton council meets in Kuala Lumpur on Wednesday at 14.00. Six player delegates have signed a motion on travel support for assistants. The English copy says the federation will reimburse expenses. The Malay copy says it may do so. The board settles the travel budget on Friday at noon.",
+    "mandate": "Six of twelve delegates can require an agenda item. The chair must allow discussion. A recommendation needs seven affirmative votes after identical meaning has been available in both working languages and accessible formats for 24 hours. The board alone commits funds.",
+    "voices": [
+      [
+        "Player proposer",
+        "I signed for guaranteed reimbursement. Otherwise I cannot budget for the trip."
+      ],
+      [
+        "Council interpreter",
+        "I can interpret today. Two delegates rely on the electronic text."
+      ],
+      [
+        "Board secretary",
+        "A recommendation received by Friday at 10.00 will go into the budget papers."
+      ]
+    ],
+    "first": [
+      [
+        "Discuss the expense problem and reserve a later vote.",
+        "The delegates keep their agenda right. Agree how to reconcile the operative wording."
+      ],
+      [
+        "Poll the room on the English text after oral interpretation.",
+        "This tests preferences. Treating the poll as a recommendation skips the circulation period."
+      ],
+      [
+        "Return the motion to its sponsors before allowing discussion.",
+        "Redrafting helps, but six requests already entitle players to discussion."
+      ]
+    ],
+    "change": "The sponsors agree a mandatory reimbursement proposal. On Wednesday at 17.00 both language versions reach delegates. The accessible editions follow at 19.00. A second sitting can start on Thursday at 18.00 and run until 20.00.",
+    "second": [
+      [
+        "Vote at Thursday’s 18.00 sitting.",
+        "Only 23 hours since full access. Unanimity cannot supply the missing hour."
+      ],
+      [
+        "Use the sitting for questions and reconvene at 19.15.",
+        "The notice period passes. Confirm attendance, interpretation and accessible voting before relying on the count."
+      ],
+      [
+        "Send a record of the discussion if another sitting proves impracticable.",
+        "The board can see the competing views. State explicitly that no recommendation was adopted."
+      ]
+    ],
+    "minute": "The chair recorded Wednesday’s discussion. The secretary will verify delivery logs and arrange a Thursday vote at 19.15, allowing 24 hours and 15 minutes from full access. Hear wording objections before voting. Require seven affirmative votes. Report the tally and any dissent by Friday at 10.00.",
+    "dissent": "An evening vote may exclude travelling players. If attendance records show that risk, secure an accessible Friday morning sitting before the submission deadline.",
+    "transfer": "At 19.15 on Thursday, six vote in favour, two against and four abstain. Has the motion passed?",
+    "answer": "No. Six of eight votes cast favour it, but the rule demands seven affirmative votes. Send the actual count without implying that a binding entitlement exists."
+  },
+  {
+    "id": "S03",
+    "theme": "Volunteer workload and accountability",
+    "title": "Who worked before the gates opened?",
+    "sport": "Rugby sevens",
+    "level": "Tournament",
+    "aim": "Reconstruct the real workload before allocating the remaining shifts and accounting for a reduced programme.",
+    "brief": "A Kenyan amateur sevens tournament runs on Saturday. The organiser needs twelve helpers in the morning and twelve in the afternoon for registration, stewarding and results. Twelve volunteers have accepted both shifts. Three of them also spent one full shift on Friday morning setting up, work that appears only in the groundskeeper’s notebook.",
+    "mandate": "The organiser caps each volunteer at two three-hour shifts across both days, including preparation. The director may hire qualified relief up to 12,000 shillings. The competition committee alone can shorten the programme. Publish a staffed rota by Friday at 18.00.",
+    "voices": [
+      [
+        "Volunteer captain",
+        "The same three arrive first. They fear refusing extra work will cost them future roles."
+      ],
+      [
+        "Results lead",
+        "Each shift needs two trained scorers. All three Friday helpers can score."
+      ],
+      [
+        "Club delegate",
+        "Teams paid for buses. Give early notice if you drop the afternoon plate."
+      ]
+    ],
+    "first": [
+      [
+        "Count preparation and seek three relief shifts.",
+        "You restore the cap. Check the skills available each session."
+      ],
+      [
+        "Ask each Friday helper privately whether they will waive the cap.",
+        "Private conversations may reveal pressure. Consent cannot authorise a third shift."
+      ],
+      [
+        "Ask the committee for a shorter programme immediately.",
+        "This preserves a fallback. Check what work disappears before cancelling fixtures."
+      ]
+    ],
+    "change": "Only one other volunteer can score. Relief costs 4,000 shillings per shift and only one relief scorer is available. Dropping the plate saves three afternoon steward shifts but leaves both scoring desks open.",
+    "second": [
+      [
+        "Hire one scorer and two stewards, then split the Friday helpers.",
+        "You reach the ceiling. Show each session has twelve helpers including two scorers."
+      ],
+      [
+        "Seek approval to drop the plate. Ask the director to hire an afternoon scorer.",
+        "All twelve volunteers work the morning. Only one can score again. The second scorer costs 4,000 shillings."
+      ],
+      [
+        "Hire three stewards and keep the full schedule.",
+        "This also works if the fourth volunteer scores twice and at least one Friday scorer works each session."
+      ]
+    ],
+    "minute": "At 17.00 the director approved three relief shifts at 4,000 shillings each. Nine volunteers work both sessions alongside one hired steward per shift. Two Friday helpers score in the morning. The third scores with the hired scorer in the afternoon. The captain will confirm skills and consent by 18.00 and review substitutions privately on Saturday before opening.",
+    "dissent": "Shorten play if travel charges would push the relief bill beyond the director’s authority.",
+    "transfer": "If two additional volunteers each did Friday setup, could the same relief budget still cover a full Saturday?",
+    "answer": "Five prior shifts leave nineteen of the original twenty-four available. Three paid shifts bring the total to twenty-two. Find two suitably skilled extra shifts or return to the committee."
+  },
+  {
+    "id": "S04",
+    "theme": "Digital exclusion and scarce facilities",
+    "title": "Whose queue opened first?",
+    "sport": "Swimming",
+    "level": "Community",
+    "aim": "Design a transparent allocation when the booking channels did not give residents equivalent opportunities.",
+    "brief": "Repairs leave a New Zealand community pool with 24 adult lesson places. Online booking opened at 06.00 on Monday. The desk opened at 09.00, after the site had allocated every place provisionally. A learner who came by bus at opening time asks why the poster promised both routes.",
+    "mandate": "The pool manager must offer equal opportunity through both routes, accept entries until Monday at noon and publish the allocation method by 13.00. One place per person. The manager may use a witnessed draw. Confirmations become final on Tuesday at noon after review.",
+    "voices": [
+      [
+        "Desk attendant",
+        "Several came when the form failed. Some also have provisional emails."
+      ],
+      [
+        "Online applicant",
+        "I swapped a shift after that email. What does provisional mean?"
+      ],
+      [
+        "Community liaison",
+        "Some learners share telephones. One number can represent several households."
+      ]
+    ],
+    "first": [
+      [
+        "Keep all web offers and open a desk waiting list.",
+        "Early applicants retain certainty. Desk applicants never had a chance."
+      ],
+      [
+        "Hold the offers and prepare one draw after the deadline.",
+        "Both routes can participate. Explain the pause promptly to email recipients."
+      ],
+      [
+        "Reserve twelve places per channel.",
+        "Easy to explain. Check dual applications and individual odds by channel."
+      ]
+    ],
+    "change": "At noon there are 30 different online applicants and 18 different desk applicants. Six people used both routes. An independent clerk has verified the overlaps with those six. No places are yet final.",
+    "second": [
+      [
+        "Draw once per verified person and retain a reserve order.",
+        "All 42 people have equal initial chances. Allow corrections for omitted entries."
+      ],
+      [
+        "Draw from all 48 entries and discard duplicate winners.",
+        "A second entry improves the odds even when nobody wins twice."
+      ],
+      [
+        "Allocate the six dual applicants to the desk, then draw twelve per channel.",
+        "The odds are twelve in eighteen against twelve in twenty-four. Justify unequal treatment."
+      ]
+    ],
+    "minute": "The manager approved a witnessed draw from 30 plus 18 minus 6, giving 42 people a 24 in 42 chance each. Publish the method by 13.00 and send private results through the chosen route. The independent clerk will check omissions on Tuesday at 10.00. Rerun a defective draw before final confirmation at noon.",
+    "dissent": "A draw excludes anyone turned away without a record. If the desk log shows refusals, seek authority to reopen both routes and revise the timetable.",
+    "transfer": "Two winners decline. May the manager offer places to two acquaintances available immediately?",
+    "answer": "Offer the places in the witnessed reserve order, with equivalent response windows on both channels. Record declines and move down the list. Personal familiarity gives no priority."
+  },
+  {
+    "id": "S05",
+    "theme": "Evidence and final standings",
+    "title": "Can the trophy leave the room?",
+    "sport": "Go",
+    "level": "Tournament",
+    "aim": "Test whether the same player wins outright under every admissible reading of the scorecards.",
+    "brief": "Ten players have each played nine games in a round robin in Taipei. Two signed cards disagree about the game between the Reed and Ash club champions. Excluding that game, Reed has seven wins and Ash six. Nobody else has more than six. The trophy ceremony starts in twenty minutes.",
+    "mandate": "By 17.00 the results chair may certify any placing unchanged across all possible corrections. Each win earns one point. There are no draws. A tie for first requires a play-off. Only the independent appeals panel can resolve conflicting signed cards. The steward may release the grant only when second place is settled.",
+    "voices": [
+      [
+        "Record keeper",
+        "Both cards have the same board number. The online table copies the first card."
+      ],
+      [
+        "Ash captain",
+        "We can stay for a play-off if we change our train tickets now."
+      ],
+      [
+        "Prize steward",
+        "The trophy travels with the winner. Second place carries a separate travel grant."
+      ]
+    ],
+    "first": [
+      [
+        "Reserve a play-off board and calculate both tables.",
+        "You protect a possible tie. Tell the travellers when you can release the reservation."
+      ],
+      [
+        "Read the online table as provisional and defer the trophy.",
+        "The audience gets an update. A repeated entry may sound like independent confirmation."
+      ],
+      [
+        "Move all presentations to tomorrow and preserve both cards.",
+        "The panel gains time. Some players will miss recognition for results nobody disputes."
+      ]
+    ],
+    "change": "At 16.50 the panel confirms a separate transcription error. The panel corrects the Ash–Oak game from an Ash win to an Oak win. Oak had five wins. Every other entry has been verified except the disputed Reed game.",
+    "second": [
+      [
+        "Award first place and hold the travel grant.",
+        "The trophy can travel while the panel determines which lower places and tie procedures are affected."
+      ],
+      [
+        "Wait for a single corrected table tomorrow.",
+        "A complete record simplifies publication. Explain why Reed should pay the cost of staying."
+      ],
+      [
+        "Play a decider tonight to put the dispute to rest.",
+        "An exhibition might entertain spectators. A deciding game would invent a tie absent from either corrected table."
+      ]
+    ],
+    "minute": "At 16.55 the chair certified Reed. A defeat leaves Reed on seven and Ash on six. A win gives Reed eight and Ash five. Oak has six. The steward will hold the grant. Tomorrow at 09.00 the panel will hear both players, inspect the originals and publish its finding with a correction history.",
+    "dissent": "Delay the trophy if the panel cannot substantiate the separate correction from the signed originals.",
+    "transfer": "What if Oak had six wins before the correction?",
+    "answer": "Oak would reach seven. A Reed defeat then produces a tie at seven, while a Reed win gives eight. First place must wait."
+  },
+  {
+    "id": "S06",
+    "theme": "Officiating and technology failure",
+    "title": "Which decision was actually made?",
+    "sport": "Women’s volleyball",
+    "level": "League",
+    "aim": "Distinguish an unavailable video review from a failure to communicate a live decision.",
+    "brief": "In a women’s league final in Warsaw, East serves at 15–14 in the deciding set. The first referee signals out. East challenges immediately. The official replay freezes. East points out that West overturned a decision using the same system five minutes ago. The scorer has already displayed 15–15.",
+    "mandate": "The first referee has six minutes to confirm the call or replay the rally. Under this league’s rules the live call stands if review fails, unless the officiating crew cannot establish which signal informed it. Only the official recording may overturn a line judgement.",
+    "voices": [
+      [
+        "Line judge",
+        "I flagged the serve. The referee asked me about a different signal afterwards."
+      ],
+      [
+        "East captain",
+        "Our analyst has a clear angle. We accepted the earlier reversal for West."
+      ],
+      [
+        "Scorer",
+        "I can restore the serving order and score from my sheet if the rally is replayed."
+      ]
+    ],
+    "first": [
+      [
+        "Ask each official to write down the signals separately.",
+        "You preserve independent recollections. Reserve time to check whether the recording can be recovered."
+      ],
+      [
+        "Have the technician try to recover the official feed first.",
+        "A successful recovery could settle the line call. Officials may influence one another while waiting."
+      ],
+      [
+        "Propose a replay because the teams had unequal access.",
+        "Both teams face another rally. Identify the rule allowing a completed point to be set aside."
+      ]
+    ],
+    "change": "Four minutes in, the technician confirms the rally was never recorded. Two flags went up together. The first referee acknowledges relying on one but cannot identify which. The second flag concerned a loose warm-up ball outside the court.",
+    "second": [
+      [
+        "Restore 15–14 and have East serve again.",
+        "The communication exception applies. West loses the displayed point, so explain precisely what failed."
+      ],
+      [
+        "Keep 15–15 because a clear whistle was heard.",
+        "The whistle proves play stopped. It cannot establish which signal the referee used."
+      ],
+      [
+        "Invite both captains to accept the analyst’s clip.",
+        "Agreement may reduce immediate friction. Neither captain can authorise an unofficial line review."
+      ]
+    ],
+    "minute": "In minute five the first referee ordered a replay from 15–14. The crew could not identify the signal relied upon. The scorer will verify East’s server against the sheet. Tomorrow at 10.00 the league reviewer will hear any procedural protest, compare the officials’ notes and require a recovery test before the next televised match.",
+    "dissent": "Uphold the call if a contemporaneous official audio log identifies the correct flag and the referee confirms relying on it.",
+    "transfer": "What if the flag is established and only the official video is missing?",
+    "answer": "The live out call stands at 15–15. Earlier access for West warrants a service review. It creates no additional replay power."
+  },
+  {
+    "id": "S07",
+    "theme": "Equipment sharing and travel equity",
+    "title": "Who gets a turn in the race boats?",
+    "sport": "Sprint kayaking",
+    "level": "Regional association",
+    "aim": "Allocate practice places by actual access and calculate the cost of a workable remedy.",
+    "brief": "Six island paddlers and six mainland paddlers have entered a pooled kayak event in a coastal district of New Zealand. Six identical boats are available for two supervised practice sessions at 09.00 and 11.00. Island clubs arrive by the first ferry at 10.30. The public booking page opens tonight.",
+    "mandate": "The equipment committee must publish the booking rule by 18.00. Each entrant is entitled to one supervised twenty-minute practice before racing at 14.00. The committee may spend up to 180 dollars on additional sessions or ask the race director to postpone.",
+    "voices": [
+      [
+        "Island delegate",
+        "Only one ferry arrives before noon. I have the timetable."
+      ],
+      [
+        "Mainland delegate",
+        "Two members finish a paid shift at 10.00. An early booking costs them wages."
+      ],
+      [
+        "Course supervisor",
+        "I can run a third session at 12.30 if we hire the launch and a qualified crew."
+      ]
+    ],
+    "first": [
+      [
+        "Reserve all six late places for the ferry group.",
+        "Island paddlers can attend. Two mainland entrants must trade shifts or lose access."
+      ],
+      [
+        "Draw lots for the late places among all eight constrained entrants.",
+        "Equal odds still leave two people without a feasible session."
+      ],
+      [
+        "Take private availability requests and seek a price for extra supervision.",
+        "Collect only the information needed to allocate places."
+      ]
+    ],
+    "change": "At 17.15 the operator quotes 120 dollars for the launch including its qualified crew plus 20 per paddler, with a minimum of two paddlers. The two shift workers confirm they can attend at 12.30. The other four mainland entrants accept 09.00.",
+    "second": [
+      [
+        "Buy a third session for the two shift workers.",
+        "All twelve get practice. The late pair has less time before racing than the other ten."
+      ],
+      [
+        "Buy three places and invite one ferry passenger to change.",
+        "The switch uses the whole budget. Confirm consent before booking."
+      ],
+      [
+        "Seek postponement to a day with an earlier ferry.",
+        "Check replacement travel and lost wages before changing dates."
+      ]
+    ],
+    "minute": "At 17.40 the committee reserved four places at 09.00, six at 11.00 and two at 12.30. The extra session costs 120 plus twice 20, leaving 20 dollars. The secretary will confirm supervision in writing and publish the allocation by 18.00. Tomorrow at 08.00 the race director will review access objections and any ferry disruption.",
+    "dissent": "Buy three places if a passenger requests a later session and the operator confirms that the price includes every charge.",
+    "transfer": "What if four entrants can attend only the third session?",
+    "answer": "Four places cost 200 dollars. The committee is 20 short. Seek a revised quote or refer postponement to the race director before promising access."
+  },
+  {
+    "id": "S08",
+    "theme": "Fixture congestion and religious observance",
+    "title": "Can one club move two kick-offs?",
+    "sport": "Futsal",
+    "level": "League",
+    "aim": "Trace one accommodation request through the next fixture and test the burden on other clubs.",
+    "brief": "A futsal club in a Scottish island league asks to move Saturday’s home match from 16.00 to 19.00. Several players observe a religious rest period ending at 18.30. The visitors need the 21.15 ferry. The hosts play again on Monday at 19.00 against a club travelling by road.",
+    "mandate": "By Thursday at noon the fixtures chair may move both games with written agreement from affected clubs, officials and halls. Allow 90 minutes per fixture and at least 48 hours from actual finish to next start. Unresolved requests go to the scheduling panel.",
+    "voices": [
+      [
+        "Home secretary",
+        "I can confirm the hours of unavailability without identifying the players or their beliefs."
+      ],
+      [
+        "Visiting manager",
+        "Allow 25 minutes from the final whistle to the ferry gate, which closes ten minutes before sailing."
+      ],
+      [
+        "Monday captain",
+        "Our coach driver needs a confirmed return time."
+      ]
+    ],
+    "first": [
+      [
+        "Seek Saturday at 19.00 and Monday at 20.30.",
+        "The planned gap is exactly 48 hours. You need a delay procedure and both transport confirmations."
+      ],
+      [
+        "Seek a free weekend for the Saturday fixture alone.",
+        "Monday stays intact. A later round may leave one club knowing the result it needs before playing."
+      ],
+      [
+        "Refer both scheduling options for a joint hearing.",
+        "Everyone can explain the burden. Protect any provisional hall bookings while the panel meets."
+      ]
+    ],
+    "change": "On Thursday at 10.00 the ferry operator advances Saturday’s departure to 20.45. The hall can offer 18.30 instead. The home club confirms that its players need thirty minutes after observance ends to reach the court and prepare.",
+    "second": [
+      [
+        "Retain the evening proposal and seek funded overnight travel.",
+        "The ferry constraint disappears only if accommodation, consent and a return crossing are secured."
+      ],
+      [
+        "Accept the 18.30 slot and offer the home club extra substitutes.",
+        "The visitors could reach the gate. The observant players still miss kick-off."
+      ],
+      [
+        "Refer the Saturday match for a later weekend and retain Monday.",
+        "The panel must weigh travel losses and competitive timing. Hear both clubs."
+      ]
+    ],
+    "minute": "At 11.30 the chair referred Saturday’s match and left Monday unchanged. A 20.30 finish means arrival at 20.55, twenty minutes after the revised gate closure. The secretary will retain the timetable and availability statements. On Friday at 09.00 the panel will hear all three clubs, check alternative dates and refer any reimbursement request to the league treasurer.",
+    "dissent": "Keep the evening proposal if every affected party agrees, travel is funded and Monday’s start can move with any Saturday overrun.",
+    "transfer": "If Saturday actually finishes at 20.42, can Monday start at 20.30?",
+    "answer": "Only 47 hours and 48 minutes have elapsed. Monday cannot start before 20.42. Confirm the extension with the officials, hall and visiting coach."
+  },
+  {
+    "id": "S09",
+    "theme": "Facility legacy",
+    "title": "Who gets the mat after work?",
+    "sport": "Judo",
+    "level": "Venue",
+    "aim": "Test a proposed booking against a community access promise and quantify the revenue at stake.",
+    "brief": "After a continental tournament, the city keeps the judo hall. Next week it has ten evening sessions, two each weekday. Neighbourhood clubs have requested eight at 40 credits each. A commercial camp offers 500 credits per session for up to four. The hall needs money for a worn mat store.",
+    "mandate": "The venue manager must reserve at least six evening sessions each week in this hall for neighbourhood clubs. Draft allocations now and confirm by 16.00 tomorrow. The city board alone may vary the minimum in writing. Its chair hears booking challenges. Weekends never count.",
+    "voices": [
+      [
+        "Club secretary",
+        "Shift workers can attend the late sessions. The weekend bus stops early."
+      ],
+      [
+        "Camp organiser",
+        "Two sessions are enough to run a smaller camp at the same unit price."
+      ],
+      [
+        "Caretaker",
+        "The store repair estimate is 1,600 credits. You have no authority to approve it."
+      ]
+    ],
+    "first": [
+      [
+        "Draft six club sessions and four camp sessions.",
+        "The highest paying request fits, but two club requests need an explanation."
+      ],
+      [
+        "Draft eight club sessions and two camp sessions.",
+        "All club requests fit. Gross receipts fall by 920 compared with six club and four camp sessions."
+      ],
+      [
+        "Hold seven club sessions and three camp sessions.",
+        "One club request remains unmet. Publish how you will decide which one."
+      ]
+    ],
+    "change": "The maintenance team closes both Wednesday sessions for electrical work. The other eight sessions remain available. Clubs and camp can use any of the remaining weekdays. No additional evenings can be opened.",
+    "second": [
+      [
+        "Keep six club sessions and two camp sessions.",
+        "The promise holds. Two club requests need a waiting list and a route to challenge allocation."
+      ],
+      [
+        "Give all eight sessions to clubs.",
+        "The camp loses its viable booking. The board must find another source for the repair."
+      ],
+      [
+        "Seek a board exception for a third camp session. Hold six club places meanwhile.",
+        "Only written approval before the deadline allows five club sessions. Record who would lose access."
+      ]
+    ],
+    "minute": "The manager will confirm six club sessions and two camp sessions by 16.00 tomorrow, subject to the closure notice. Gross receipts are 6 × 40 + 2 × 500 = 1,240 credits. Publish the club rotation by 10.00. The board chair will hear challenges at 14.00. Refer the repair estimate separately for a funding decision.",
+    "dissent": "All eight should go to clubs if their booking history shows the same groups have repeatedly lost evenings.",
+    "transfer": "If two club sessions move to Saturday, can the manager count them towards next week’s minimum?",
+    "answer": "No. Only evening sessions on the specified weekdays qualify. Six must still be reserved in the hall unless the board varies the promise."
+  },
+  {
+    "id": "S10",
+    "theme": "Circular purchasing",
+    "title": "What can the kit room prove?",
+    "sport": "Floorball",
+    "level": "Event",
+    "aim": "Reconcile kit movements and distinguish measured reuse from a claim about avoided emissions.",
+    "brief": "A floorball festival needs 240 numbered volunteer bibs at once. The stores ledger lists 180 used bibs. A neighbouring league offers up to 100 used bibs on loan at two credits each, including cleaning. New ones cost six. A sponsor wants the festival described as cutting kit emissions by three quarters.",
+    "mandate": "The logistics lead may commit up to 600 credits by 12.00 tomorrow. Every bib must pass inspection and have a unique number at issue. The communications lead may publish only claims reconciled to the issue register and supporting evidence.",
+    "voices": [
+      [
+        "Stores officer",
+        "Ledger quantities include returns awaiting inspection."
+      ],
+      [
+        "League custodian",
+        "Loan numbers use a separate prefix. Confirm the return date before collection."
+      ],
+      [
+        "Sponsor liaison",
+        "A verified percentage of reused bibs would also fit the campaign."
+      ]
+    ],
+    "first": [
+      [
+        "Plan to borrow the apparent shortfall of 60.",
+        "The provisional bill is 120 credits. One failed inspection changes the quantity."
+      ],
+      [
+        "Plan to buy 60 for future festivals.",
+        "The provisional purchase costs 360 credits. Ask who will store them and when they will be used again."
+      ],
+      [
+        "Request a provisional hold on all 100 loan bibs.",
+        "This protects against shortages but ties up stock another organiser could use."
+      ]
+    ],
+    "change": "Inspection clears 150 stored bibs. The other 30 need repairs after the festival. All 100 loan bibs are available and cleared. New numbers can be issued without clashes. No supplier provides emissions data.",
+    "second": [
+      [
+        "Borrow 90 and issue all 150 cleared local bibs.",
+        "If all 240 are issued, every bib will have been used before. The return plan covers 90 items."
+      ],
+      [
+        "Buy 90 and issue the 150 local bibs.",
+        "The order fits the ceiling. The measured reuse share would be 62.5 per cent."
+      ],
+      [
+        "Borrow 60 and buy 30.",
+        "The cost is 300 credits. The expected reuse share is 87.5 per cent."
+      ]
+    ],
+    "minute": "The logistics lead will borrow 90 by noon tomorrow. The cost is 90 × 2 = 180 credits. At collection the stores officer will match the numbered loan list to the stock check. After issue the communications lead will verify whether all 240 were reused. Withdraw the emissions wording and correct any earlier copy. Reconcile returns the following morning.",
+    "dissent": "A purchase could be justified if confirmed repeat events and storage costs favour ownership over repeated borrowing.",
+    "transfer": "If ten borrowed bibs never leave the kit room, can the team still report issuing 240 reused bibs?",
+    "answer": "No. With 150 local and 80 borrowed bibs issued, the record supports 230 reused issues. Investigate the ten uncovered assignments before making any percentage claim."
+  },
+  {
+    "id": "S11",
+    "theme": "Coaching pathways",
+    "title": "Who can afford to qualify?",
+    "sport": "Cricket",
+    "level": "Association",
+    "aim": "Allocate a limited care budget without relaxing coaching standards or requiring applicants to finance the programme.",
+    "brief": "Twelve women have earned places on a regional cricket coaching course. Six request help arranging replacement care for children or adult relatives. Each needs 120 credits for the assessment day. The association has 720 credits. Its usual procedure asks participants to pay first and reclaim the cost after the course.",
+    "mandate": "The development manager must confirm arrangements by 15.00 tomorrow. The manager may authorise direct payment to approved providers or reimbursement within 720 credits. All twelve coaches must complete the same observed assessment. Keep care details with the grants officer.",
+    "voices": [
+      [
+        "Candidate representative",
+        "Some applicants cannot pay a deposit. Nobody wants a family situation discussed at selection."
+      ],
+      [
+        "Assessor",
+        "Morning and afternoon observations use the same task and rubric."
+      ],
+      [
+        "Grants officer",
+        "You can verify costs privately and issue payment commitments directly to providers."
+      ]
+    ],
+    "first": [
+      [
+        "Offer each applicant reimbursement up to 120.",
+        "The budget fits exactly. Candidates without cash may still have to withdraw."
+      ],
+      [
+        "Offer direct payment to all six.",
+        "This removes advance costs if providers accept the arrangement. Check availability before promising places."
+      ],
+      [
+        "Ask privately whether changing observation times would reduce costs.",
+        "A time change may help some. Silence should never be treated as withdrawal of a request."
+      ]
+    ],
+    "change": "Two applicants confirm that afternoon observations would remove their care costs. Two others need specialist replacement care costing 180 each. The remaining two still need 120 each. All providers accept direct payment. Four afternoon observations are available.",
+    "second": [
+      [
+        "Reserve two afternoon places and pay the four remaining costs directly.",
+        "All declared needs fit. Explain how the other two afternoon places will be allocated."
+      ],
+      [
+        "Keep a uniform ceiling of 120 per applicant.",
+        "Two candidates face gaps of 60 each despite money remaining. Offer a confidential review before confirming."
+      ],
+      [
+        "Offer the time changes and let the four choose direct payment or reimbursement at verified cost.",
+        "Choice preserves flexibility. Check that reimbursement is genuinely voluntary and avoid paying twice."
+      ]
+    ],
+    "minute": "By 10.00 tomorrow the grants officer will confirm both voluntary time changes privately. The manager will authorise direct payments of 2 × 180 + 2 × 120 = 600 credits, leaving 120. The development manager will hear confidential challenges by 14.00 and confirm the timetable by 15.00. The assessor will receive the timetable and common rubric only.",
+    "dissent": "Offer both payment routes if a candidate prefers reimbursement and can choose it without pressure.",
+    "transfer": "What if one afternoon volunteer needs the original slot again and requires care costing 120?",
+    "answer": "The remaining 120 covers the change exactly. Confirm the observation slot and provider privately before committing the full 720."
+  },
+  {
+    "id": "S12",
+    "theme": "Sport for peace",
+    "title": "Whose words reach the funder?",
+    "sport": "Basketball",
+    "level": "Community partnership",
+    "aim": "Preserve conflicting accounts of a shared sporting project while respecting control over testimony.",
+    "brief": "Two neighbourhood associations ran a basketball league across a long-standing community divide. One committee says joint refereeing has built trust. The other says disputes still end in the host language, leaving its players unheard. A grant report is due tomorrow. Its draft describes reconciliation as an established outcome.",
+    "mandate": "The secretary may file an interim report by 17.00 tomorrow. Both associations must approve joint conclusions. Each may approve its own account separately. Personal quotations require permission for this report. Only the funder can extend the deadline.",
+    "voices": [
+      [
+        "Visiting team delegate",
+        "Two disputed decisions were translated only after the appeal period ended."
+      ],
+      [
+        "Host referee lead",
+        "Officials worked in mixed pairs for six fixtures. The match sheets can confirm the pairings."
+      ],
+      [
+        "Interpreter",
+        "The draft uses a word meaning agreement where the speaker described willingness to meet again."
+      ]
+    ],
+    "first": [
+      [
+        "Draft a shared statement confined to verified activities.",
+        "A narrow agreement may be possible. Readers could miss why the partners disagree."
+      ],
+      [
+        "Invite separate accounts in each association’s preferred language.",
+        "Each partner controls its account. Accurate translation and approval require time."
+      ],
+      [
+        "Request an extension for a joint review meeting.",
+        "A meeting may clarify contested wording. Keep an interim report ready in case the deadline stands."
+      ]
+    ],
+    "change": "The funder declines an extension. The visitors authorise a translated committee statement about late interpretation. The hosts approve their assessment. Both sides confirm six fixture sheets. Neither approves a joint conclusion. One player declines permission to quote.",
+    "second": [
+      [
+        "Submit both approved accounts with the verified fixture record.",
+        "The disagreement remains visible. Clearly distinguish each committee’s judgement from direct evidence of a wider change."
+      ],
+      [
+        "Submit only the documented activity and flag the unresolved dispute.",
+        "The grant record stays cautious. The partners’ explanations may disappear unless a dated supplement follows."
+      ],
+      [
+        "Attach both accounts in their approved languages and request a follow-up review.",
+        "Original wording survives. Give the funder an accessible translation where authorised and identify any outstanding language gap."
+      ]
+    ],
+    "minute": "The secretary will remove the declined quotation and joint reconciliation claim, then check six referee pairings against six fixture sheets. Circulate corrected text at 12.00 tomorrow for an attribution check. File both approved accounts by 17.00. The secretary will ask the appeals panel to review the two reported delays next week and invite corrections in either language.",
+    "dissent": "An activity-only filing may be preferable if publication of either account could identify a vulnerable speaker. Check the release terms first.",
+    "transfer": "If both committees later endorse the same sentence about trust, has the league proved it caused reconciliation?",
+    "answer": "No. Agreement establishes a shared assessment. A causal claim still needs evidence of change and a credible examination of other explanations."
+  }
+]
+</script>
+<script>
+"use strict";
+const cases = JSON.parse(document.getElementById('cases').textContent);
+const tracks=['Running a club','Running a competition','Serving a community'];
+const state={active:-1,round:0,answers:[],notes:['','',''],finished:new Set()};
+const view=document.getElementById('view');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(action,label,extra='')=>' <button type="button" class="'+extra+'" data-go="'+action+'">'+label+'</button>';
+const panel=(title,t,style='')=>'<div class="box '+style+'"><h3>'+esc(title)+'</h3><p>'+esc(t)+'</p></div>';
+const reveal=(role,t)=>'<details><summary>'+esc(role)+'</summary><p>'+esc(t)+'</p></details>';
+const area=(idx,label)=>'<label for="note">'+label+'</label><textarea maxlength="3000" id="note" data-index="'+idx+'" autocomplete="off" placeholder="Fictional exercise only">'+esc(state.notes[idx])+'</textarea>';
+const promptText=['Record your first choice and the risk you accept.','What changed your decision? Who bears its cost?','Your minute, including the owner, evidence, review time and remedy'];
+function catalogue(){
+ let out='<div class="intro"><small>12 cases · 3 roles · 2 decisions</small><h1>The Decision Room</h1><p>Can your decision survive a new fact? Pick a case. Give each person one voice. Decide what to do, face a change and write the minute somebody else will have to implement.</p></div>';
+ out+='<p class="how">Play solo in 10 minutes or give a committee 25 minutes. Take turns opening the role cards. Each voice can challenge the chair. The response to each choice explains its consequences. You may defend another course in your notes.</p>';
+ out+='<p><strong>'+state.finished.size+' of 12 cases completed this session.</strong> Save each record before leaving its case.</p>';
+ tracks.forEach((title,j)=>{
+   out+='<h2>'+title+'</h2><div class="grid">';
+   cases.slice(4*j,4*j+4).forEach((v,k)=>{
+     const i=4*j+k;
+     out+=btn('case-'+i,'<span>'+v.id+' &nbsp; / &nbsp; '+esc(v.sport)+(state.finished.has(i)?' · DONE':'')+'</span><strong>'+esc(v.title)+'</strong><em>'+esc(v.theme)+'</em>','tile');
+   });out+='</div>';
+ });return out;
+}
+function summary(v){
+ let s=[v.id+' | '+v.title, 'Fictional training record',v.mandate];
+ for(let j=0;j<2;j++){
+   const pair=v[j?'second':'first'][state.answers[j]];
+   if(j===1)s.push('New fact',v.change);
+   s.push('Round '+(j+1),pair[0],state.notes[j]||'(No written reasons)', 'Consequence to consider',pair[1]);
+ }
+ return s.concat(['Committee minute',state.notes[2]||'(No written minute)','Compare this alternative',v.minute,'Dissent',v.dissent,'Transfer question',v.transfer]).join('\n\n');
+}
+function exercise(v){
+ const r=state.round;
+ let out='<div class="tag">'+v.id+' &nbsp; / &nbsp; '+esc(v.sport)+' &nbsp; / &nbsp; '+['First decision','New evidence','Write the minute','Review'][r]+'</div><h1>'+esc(v.title)+'</h1><p>'+esc(v.aim)+'</p>';
+ if(r===0)out+='<p>'+esc(v.brief)+'</p>'+panel('Your authority',v.mandate,'notice')+'<h2>Hear three voices</h2><div class="voices">'+v.voices.map(a=>reveal(...a)).join('')+'</div>';
+ if(r===1||r===2){
+   out+=reveal('Return to the original brief',v.brief+' '+v.mandate);
+   out+=reveal('Recall the three voices',v.voices.map(v=>v.join(' · ')).join('   '));
+   out+=panel('First decision',v.first[state.answers[0]].join(' '),'notice')+panel('A fact changes',v.change,'change');
+ }
+ if(r<2){
+   out+='<h2>'+(r?'Decide again':'Make a decision')+'</h2><p class="small">Add optional reasons first, then choose the closest response. Choosing a response advances the exercise.</p>'+area(r,promptText[r]);
+   v[r?'second':'first'].forEach(([a],idx)=>{out+=btn('choose-'+idx,'<strong>'+('ABC'[idx])+'</strong><span>'+esc(a)+'</span>','pick')});
+ }
+ if(r===2)out+=panel('Second decision',v.second[state.answers[1]].join(' '),'notice')+'<h2>What will the minutes say?</h2><p>Give one person a task and a deadline. Quote one decisive fact. Name a cost, an objection and a route to correction.</p>'+area(2,promptText[2])+btn('finish','Compare with a worked minute','strong');
+ if(r===3){
+   out+='<div class="box"><pre>'+esc(summary(v))+'</pre></div>'+reveal('Check your transfer answer',v.answer);
+   out+=reveal('How would a reviewer assess this?', 'Give 0, 1 or 2 for each of authority, evidence, fairness, delivery and revision. Zero means absent, one means identified, two means explained with a specific fact and a consequence. Challenge one assumption and agree a correction. No automated grade is assigned.');
+   out+='<div class="flex">'+btn('download','Save my record (.txt)','strong')+btn('print','Print review')+btn('revise','Revise minute')+'</div><p id="status" role="status"></p>';
+ }
+ if(r>0)out+='<div class="flex">'+btn('restart','Replay this case')+btn('menu','Choose another case')+'</div>';
+ return out;
+}
+function show(){
+ view.innerHTML=state.active<0?catalogue():exercise(cases[state.active]);
+ view.focus();window.scrollTo(0,0);
+}
+function begin(i){
+ state.active=i; state.answers=[];state.notes=['','',''];state.round=0;show();
+}
+function leave(i){
+ if(state.active>=0 && (state.notes.some(t=>t.length)||state.round>0) && !window.confirm('Leave this attempt? Your choices and notes will be cleared.'))return;
+ begin(i);
+}
+function step(a){
+ if(a==='menu'){leave(-1);return;}
+ if(a==='restart'&&state.active>=0){leave(state.active);return;}
+ if(/^case-([0-9]|1[01])$/.test(a)){leave(Number(a.slice(5)));return;}
+ if(state.active<0)return;
+ if(/^choose-[012]$/.test(a)&&state.round<2){
+   state.answers.push(Number(a.slice(-1)));state.round++;show();
+ }else if(a==='finish'&&state.round===2){
+   state.finished.add(state.active);state.round=3;show();
+ }else if(state.round===3){
+   if(a==='revise'){state.round=2;show();}
+   if(a==='print')window.print();
+   if(a==='download'){
+     const v=cases[state.active],url=URL.createObjectURL(new Blob([summary(v)],{type:'text/plain;charset=UTF-8'}));
+     const link=document.createElement('a');link.href=url;link.download=v.id+'-committee-record.txt';
+     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+     document.getElementById('status').textContent='Download requested. If your browser blocks it, copy the record or use Print review.';
+   }
+ }
+}
+view.addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)step(b.dataset.go)});
+view.addEventListener('input',e=>{if(e.target.id==='note')state.notes[Number(e.target.dataset.index)]=e.target.value});
+document.getElementById('home').addEventListener('click',()=>leave(-1));
+show();
+</script></html>
