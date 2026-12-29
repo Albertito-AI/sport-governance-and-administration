@@ -6,6 +6,16 @@ PDF ISBN: **9789819487318**
 
 [Download the PDF](https://github.com/Albertito-AI/sport-governance-and-administration/releases/download/v1.1.0/Sport_Governance_and_Administration.pdf) · [Cite this edition on Zenodo](https://doi.org/10.5281/zenodo.24531222) · [Author’s teaching page](https://alberttansinhon.com/sport-governance/) · [ORCID](https://orcid.org/0009-0001-8996-7933)
 
+## After the vote
+
+A runner wins an appeal. The website calls her the ninth selection. Nobody tells her when to run. What would persuade her that the committee kept its word?
+
+[Try the five-minute court exercise](https://alberttansinhon.com/sport-governance/after-the-vote/#starter) · [Download the offline pack](after-the-vote/After_the_Vote_Pack.zip) · [Run a workshop](after-the-vote/) · [Cite the teaching pack](https://doi.org/10.5281/zenodo.25757476)
+
+Albert Tan Sin Hon’s new workshop adds eight fictional cases and a board hearing to the earlier teaching archive. The introduction is available in seven languages. The full workshop is in English. The [combined finder](https://alberttansinhon.com/sport-governance/after-the-vote/#find) covers 65 cases, four hearings and 16 tools. Try a 35-minute club case, a 60-minute board hearing or the 90-minute selection and refunds seminar.
+
+## More from the teaching collection
+
 **A mind sports case for clubs.** [Play a 15-minute relay](https://albertito-ai.github.io/Albertito-AI/math-arcade/club-relay/) in pairs. Should a team using software assistance compete in the same division? Set a rule before the first move, then compare your reasons. This separate activity comes from Albert Tan Sin Hon’s [Tan Rank Lab](https://alberttansinhon.com/tan-rank-lab/). [Read the field manual](https://alberttansinhon.com/tan-rank-lab/manual/).
 
 A federation can approve an event while the clinician withholds clearance, the sponsor refuses a revised programme and a club cannot get its players home. The administrator has to establish which decisions can stand, what must change and who answers to the people affected. This textbook and companion bring those responsibilities into the same room.
