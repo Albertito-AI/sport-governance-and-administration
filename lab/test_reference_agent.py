@@ -56,6 +56,36 @@ class DisruptedFixtureTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "every specified scenario"):
             reconcile(self.records)
 
+    def test_an_unrecognised_pair_cannot_replace_a_missing_offer(self):
+        original = self.records["offers"][-1]
+        for field in ("plan", "scenario"):
+            with self.subTest(field=field):
+                self.records["offers"][-1] = {**original, field: "unknown"}
+                with self.assertRaisesRegex(EvidenceError, "every specified scenario"):
+                    reconcile(self.records)
+
+    def test_duplicate_offer_cannot_replace_a_missing_pair(self):
+        self.amend("offers", "O06", "scenario", "on_time")
+        with self.assertRaisesRegex(EvidenceError, "Duplicate plan, scenario"):
+            reconcile(self.records)
+
+    def test_unknown_plan_or_role_cannot_sign_off(self):
+        original = self.records["signoffs"][0]
+        for field in ("plan", "role"):
+            with self.subTest(field=field):
+                self.records["signoffs"][0] = {**original, field: "unknown"}
+                with self.assertRaisesRegex(EvidenceError, "unrecognised plan or role"):
+                    reconcile(self.records)
+
+    def test_padded_references_cannot_count_the_same_receipt_twice(self):
+        duplicate = self.records["cash"][0].copy()
+        self.records["cash"].append(duplicate)
+        for ref in (" F01", "F01 ", "\tF01", "F01\u00a0"):
+            with self.subTest(ref=ref):
+                duplicate["ref"] = ref
+                with self.assertRaisesRegex(EvidenceError, "evidence reference"):
+                    reconcile(self.records)
+
     def test_duplicate_source_references_stop_the_comparison(self):
         self.records["offers"][1]["ref"] = "F01"
         with self.assertRaisesRegex(EvidenceError, "Duplicate evidence"):
