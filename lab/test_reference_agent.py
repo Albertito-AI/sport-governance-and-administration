@@ -1,7 +1,13 @@
+import csv
+import io
+import json
+import shutil
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
-from reference_agent import EvidenceError, read_records, reconcile
+from reference_agent import EvidenceError, main, read_records, reconcile
 
 
 class DisruptedFixtureTests(unittest.TestCase):
@@ -56,6 +62,36 @@ class DisruptedFixtureTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "every specified scenario"):
             reconcile(self.records)
 
+    def test_an_unrecognised_pair_cannot_replace_a_missing_offer(self):
+        original = self.records["offers"][-1]
+        for field in ("plan", "scenario"):
+            with self.subTest(field=field):
+                self.records["offers"][-1] = {**original, field: "unknown"}
+                with self.assertRaisesRegex(EvidenceError, "every specified scenario"):
+                    reconcile(self.records)
+
+    def test_duplicate_offer_cannot_replace_a_missing_pair(self):
+        self.amend("offers", "O06", "scenario", "on_time")
+        with self.assertRaisesRegex(EvidenceError, "Duplicate plan, scenario"):
+            reconcile(self.records)
+
+    def test_unknown_plan_or_role_cannot_sign_off(self):
+        original = self.records["signoffs"][0]
+        for field in ("plan", "role"):
+            with self.subTest(field=field):
+                self.records["signoffs"][0] = {**original, field: "unknown"}
+                with self.assertRaisesRegex(EvidenceError, "unrecognised plan or role"):
+                    reconcile(self.records)
+
+    def test_padded_references_cannot_count_the_same_receipt_twice(self):
+        duplicate = self.records["cash"][0].copy()
+        self.records["cash"].append(duplicate)
+        for ref in (" F01", "F01 ", "\tF01", "F01\u00a0"):
+            with self.subTest(ref=ref):
+                duplicate["ref"] = ref
+                with self.assertRaisesRegex(EvidenceError, "evidence reference"):
+                    reconcile(self.records)
+
     def test_duplicate_source_references_stop_the_comparison(self):
         self.records["offers"][1]["ref"] = "F01"
         with self.assertRaisesRegex(EvidenceError, "Duplicate evidence"):
@@ -65,6 +101,49 @@ class DisruptedFixtureTests(unittest.TestCase):
         self.amend("offers", "O03", "surcharge_gbp", "-15")
         with self.assertRaisesRegex(EvidenceError, "non-negative"):
             reconcile(self.records)
+
+    def test_csv_extra_text_after_a_closing_quote_cannot_inflate_funds(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fixtures = Path(folder) / "fixtures"
+            shutil.copytree(Path(__file__).parent / "fixtures", fixtures)
+            cash = fixtures / "cash.csv"
+            text = cash.read_text(encoding="utf-8").replace("6100", '"61"00')
+            cash.write_text(text, encoding="utf-8")
+            with self.assertRaises(csv.Error):
+                read_records(fixtures)
+            self.assert_escalation(fixtures)
+
+    def assert_escalation(self, fixtures):
+        with patch("sys.argv", ["reference_agent.py", "--fixtures", str(fixtures)]), \
+                patch("sys.stdout", new_callable=io.StringIO) as output:
+            self.assertEqual(main(), 2)
+            self.assertEqual(json.loads(output.getvalue())["status"], "escalate: evidence incomplete")
+
+    def test_invalid_utf8_returns_the_documented_escalation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fixtures = Path(folder) / "fixtures"
+            shutil.copytree(Path(__file__).parent / "fixtures", fixtures)
+            (fixtures / "plans.csv").write_bytes(b"\xff")
+            self.assert_escalation(fixtures)
+
+    def test_a_valid_quoted_label_with_a_comma_and_line_break_is_preserved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fixtures = Path(folder) / "fixtures"
+            shutil.copytree(Path(__file__).parent / "fixtures", fixtures)
+            plans = fixtures / "plans.csv"
+            text = plans.read_text(encoding="utf-8").replace("Covered arena", '"Covered,\ncentral arena"')
+            plans.write_text(text, encoding="utf-8")
+            report = reconcile(read_records(fixtures))
+            self.assertEqual(report["plans"][1]["label"], "Covered,\ncentral arena")
+            self.assertEqual(report["lowest_worst_cost_eligible_plans"], ["B"])
+
+    def test_only_text_fields_and_unpadded_plan_and_scenario_ids_are_comparable(self):
+        for table, field, replacement in (("offers", "usable_hours", 8), ("plans", "plan", " A"),
+                                          ("scenarios", "scenario", "late "), ("offers", "plan", "A ")):
+            with self.subTest(table=table, field=field):
+                with patch.dict(self.records[table][0], {field: replacement}):
+                    with self.assertRaises(EvidenceError):
+                        reconcile(self.records)
 
     def test_inputs_are_unchanged_after_run(self):
         import copy

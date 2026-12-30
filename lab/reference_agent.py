@@ -25,7 +25,7 @@ def read_records(directory):
     records = {}
     for table, columns in HEADERS.items():
         with (directory / (table + ".csv")).open(encoding="utf-8", newline="") as stream:
-            reader = csv.DictReader(stream)
+            reader = csv.DictReader(stream, strict=True)
             if tuple(reader.fieldnames or ()) != columns:
                 raise EvidenceError(f"{table}: unexpected columns")
             records[table] = list(reader)
@@ -46,7 +46,10 @@ def number(row, key):
     value = row[key]
     if not value.isascii() or not value.isdigit():
         raise EvidenceError(f"{row['ref']}: {key} must be a non-negative whole number")
-    return int(value)
+    try:
+        return int(value)
+    except ValueError as error:
+        raise EvidenceError(f"{row['ref']}: {key} exceeds the supported integer range") from error
 
 
 def reconcile(records):
@@ -54,8 +57,13 @@ def reconcile(records):
     refs = set()
     for table, columns in HEADERS.items():
         for row in records[table]:
-            if set(row) != set(columns) or any(not value or not value.strip() for value in row.values()):
+            if set(row) != set(columns) or any(not isinstance(value, str) or not value.strip() for value in row.values()):
                 raise EvidenceError(f"{table}: incomplete record")
+            if row["ref"] != row["ref"].strip():
+                raise EvidenceError(f"{table}: evidence reference has leading or trailing whitespace")
+            for field in ("plan", "scenario"):
+                if field in row and row[field] != row[field].strip():
+                    raise EvidenceError(f"{table}: {field} has leading or trailing whitespace")
             if row["ref"] in refs:
                 raise EvidenceError(f"Duplicate evidence reference: {row['ref']}")
             refs.add(row["ref"])
@@ -80,16 +88,19 @@ def reconcile(records):
     signoffs = index(records["signoffs"], "plan", "role")
     if not plans or not scenarios:
         raise EvidenceError("At least one plan and one disruption scenario are required")
-    expected_offers = {(p, s) for (p,) in plans for (s,) in scenarios}
-    if set(offers) != expected_offers:
+    # index() has already established that each pair is unique. Check the
+    # count and membership without allocating every possible pair.
+    if len(offers) != len(plans) * len(scenarios) or any(
+        (p,) not in plans or (s,) not in scenarios for p, s in offers
+    ):
         raise EvidenceError("Each plan needs an offer for every specified scenario")
-    valid_gate_keys = {(p, role) for (p,) in plans for role in REQUIRED_ROLES}
-    if not set(signoffs) <= valid_gate_keys:
+    if any((p,) not in plans or role not in REQUIRED_ROLES for p, role in signoffs):
         raise EvidenceError("The sign-off register contains an unrecognised plan or role")
     if any(row["status"] not in {"signed", "withheld", "pending"} for row in signoffs.values()):
         raise EvidenceError("Unrecognised sign-off status")
 
     results = []
+    ordered_scenarios = sorted(scenarios.items())
     for (plan,), terms in sorted(plans.items()):
         gates = {}
         blockers = []
@@ -100,9 +111,10 @@ def reconcile(records):
             if status != "signed":
                 blockers.append(f"{role} sign-off {status}")
         scenarios_for_plan = []
-        for (scenario,), scenario_record in sorted(scenarios.items()):
+        base = number(terms, "base_gbp")
+        for (scenario,), scenario_record in ordered_scenarios:
             offer = offers[plan, scenario]
-            total = number(terms, "base_gbp") + number(offer, "surcharge_gbp")
+            total = base + number(offer, "surcharge_gbp")
             available_hours = number(offer, "usable_hours")
             seats = number(offer, "accessible_seats")
             reasons = []
@@ -157,7 +169,7 @@ def main():
     args = parser.parse_args()
     try:
         result = reconcile(read_records(args.fixtures))
-    except (EvidenceError, OSError, csv.Error) as exc:
+    except (EvidenceError, OSError, csv.Error, UnicodeError) as exc:
         print(json.dumps({"status": "escalate: evidence incomplete", "detail": str(exc)}, indent=2))
         return 2
     print(json.dumps(result, indent=2, ensure_ascii=False))
