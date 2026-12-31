@@ -22,7 +22,9 @@ A federation can approve an event while the clinician withholds clearance, the s
 
 | Start here | What you can do |
 | --- | --- |
-| [22 case exercises](cases/README.md) | Work from an official decision, receive a new brief and defend your choice when a fact changes. Six simulations cross departmental boundaries. |
+| [36 case exercises](cases/README.md) | Try 16 chapter cases, six cross-department simulations and [14 disputes for administrators and sports lawyers](cases/README.md#fourteen-disputes-for-administrators-and-sports-lawyers). Record a decision and defend it when the facts change. |
+| [Four levels and four roles](teaching/perspectives.md) | Revisit each exercise as an administrator, coach, national association or international federation. Compare team and individual sport, from a 15-minute decision to a 75-minute hearing. |
+| [Amateur or professional?](teaching/status-and-roles.md) | Test a footballer’s payments and a golfer’s prize against the rules governing each decision. |
 | [16 editable practitioner instruments](tools/README.md) | Take a scheme of delegation, restricted-cash ledger, rights inventory, event run-sheet, safeguarding referral route or appeal order into a real meeting. |
 | [Deploying AI agents](practice/deploying-agents.md) | Set a delegated task and test it against the unaided workflow. Identify who owns exceptions, warrants action and hears an appeal. |
 | [Venue and finance laboratory](lab/README.md) | Run a dependency-free Python evidence check. Negotiate accessible transport, restricted funds and approval under two disruption scenarios. |
@@ -30,6 +32,10 @@ A federation can approve an event while the clinician withholds clearance, the s
 | [Companion research and teaching projects](practice/related-projects.md) | Teach the exercises with Atlas Agent School, Atlas Open Mathematics and ten related projects. |
 
 ## Use the book with a group
+
+**Start with a contested decision.** [May the club pay its president’s legal bill?](cases/28-club-indemnity.md) Pair a club secretary with a lawyer. Give the secretary ten minutes to decide what happens to the payment. Have the lawyer test the authority to spend, then open the update. Use the [decision record and marking guide](teaching/decision-record.md) for any of the 36 exercises.
+
+Cases 23–36 extend the GitHub companion. The book, archived teaching pack and *After the vote* finder retain their published contents.
 
 The [teaching archive, version 1.0.0](https://doi.org/10.5281/zenodo.25232712) contains the 22 book exercises and 35 further cases, three hearings and 16 editable instruments. Use the [corrected S03 booklet and T08 workbook](https://alberttansinhon.com/sport-governance/#corrections) in place of the originals in the archive. Cite the archive separately from the textbook.
 
