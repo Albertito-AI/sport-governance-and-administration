@@ -138,17 +138,38 @@ def reconcile(records):
     least_cost = min((row["worst_cost_gbp"] for row in eligible), default=None)
     shortlist = [row["plan"] for row in eligible if row["worst_cost_gbp"] == least_cost]
     cash_refs = [row["ref"] for row in cash_rows + records["policy"]]
-    finance_refs = [row["ref"] for row in cash_rows] + [policy_rows[("minimum_general_reserve_gbp",)]["ref"]]
-    draft = [f"General funds available for this decision total GBP {spendable:,} "
-             f"after commitments and the standing reserve ({', '.join(finance_refs)})."]
+    policy_refs = {rule: row["ref"] for (rule,), row in policy_rows.items()}
+
+    def funding(kind):
+        references = sorted(row["ref"] for row in cash_rows if row["kind"] == kind)
+        return f"GBP {cash_totals[kind]:,} ({', '.join(references)})"
+
+    hours = policy["minimum_block_hours"]
+    seats = policy["minimum_accessible_seats"]
+    balance = (f"GBP {spendable:,} remains available" if spendable >= 0
+               else f"there is a shortfall of GBP {-spendable:,} before any new commitment")
+    draft = [
+        f"From cleared general cash of {funding('general_cleared')}, deduct commitments of "
+        f"{funding('general_committed')} and the reserve of GBP {policy['minimum_general_reserve_gbp']:,} "
+        f"({policy_refs['minimum_general_reserve_gbp']}). After these deductions, {balance}.",
+        f"Exclude restricted cash of {funding('restricted_cleared')} and receivables of "
+        f"{funding('general_receivable')}.",
+        f"Every scenario requires at least {hours} usable {'hour' if hours == 1 else 'hours'} "
+        f"({policy_refs['minimum_block_hours']}) and {seats} accessible {'seat' if seats == 1 else 'seats'} "
+        f"({policy_refs['minimum_accessible_seats']}).",
+    ]
     for row in results:
         cited = sorted({ref for item in row["scenarios"] for ref in item["evidence"]}
                        | {gate["ref"] for gate in row["gates"].values() if gate["ref"]})
         finding = ", ".join(row["exceptions"]) or "all three sign-offs and the quoted resource constraints are satisfied"
-        draft.append(f"{row['label']} has a maximum cost of GBP {row['worst_cost_gbp']:,}. The review records "
-                     f"{finding} ({', '.join(cited)}).")
+        draft.append(f"Plan {row['plan']} ({row['label']}) has a maximum cost of GBP {row['worst_cost_gbp']:,}. "
+                     f"The review records {finding} ({', '.join(cited)}).")
     if shortlist:
-        draft.append(f"Refer {', '.join(shortlist)} to the duty director for consultation and decision.")
+        candidates = ("plan " + shortlist[0] if len(shortlist) == 1
+                      else "plans " + ", ".join(shortlist[:-1]) + " and " + shortlist[-1])
+        draft.append(f"Refer {candidates} to the duty director for consultation and decision. "
+                     f"At the highest quoted cost for each shortlisted plan, "
+                     f"GBP {spendable - least_cost:,} remains above the reserve.")
     else:
         draft.append("Refer the failed conditions to the duty director for a fresh offer or postponement.")
     return {
@@ -156,7 +177,7 @@ def reconcile(records):
         "authorisation": "No spending, entry or participant decision has been authorised.",
         "cash_gbp": dict(sorted(cash_totals.items())), "spendable_general_gbp": spendable,
         "policy": dict(sorted(policy.items())),
-        "cash_and_policy_evidence": cash_refs,
+        "cash_and_policy_evidence": cash_refs, "policy_evidence": dict(sorted(policy_refs.items())),
         "plans": results, "lowest_worst_cost_eligible_plans": shortlist,
         "draft_board_brief": draft,
         "next_decision": "Duty director records consultation, reasons, dissent and the review route.",

@@ -38,7 +38,7 @@ python3 -B reference_agent.py
 python3 -B -m unittest discover -v
 ```
 
-Compare the cash calculation, each scenario and every sign-off in the JSON output with your handwritten record. Follow one conclusion back through its reference numbers. Read the proposed `draft_board_brief` aloud to the player representative. Which consequence would she need the director to spell out before she could seek the views of both squads?
+Compare the cash calculation, each scenario and every sign-off in the JSON output with your handwritten record. Follow one conclusion back through its reference numbers. Use `policy_evidence` to locate the rule behind each threshold. If two plans tie, explain to the players why the balance above the reserve cannot distinguish between them. Read the proposed `draft_board_brief` aloud to the player representative. Which consequence would she need the director to spell out before she could seek the views of both squads?
 
 For a second sitting, use a **copy** of `fixtures/` and change one item at a time. The command `python3 -B reference_agent.py --fixtures path/to/copy` reads your revised packet. Run one round in which the sponsor pays into the restricted fund, one in which a new general liability becomes due and one in which a technical delegate supplies written approval for the split sessions. For the first, record receipt correctly by reducing the receivable and increasing restricted cleared cash. For the third, change the sign-off only after the delegate has supplied it. At what cash figure does the director lose the last viable option? Record the first change that affects the shortlist. An exit code of 0 means at least one plan qualified for human review, 1 means none did, and 2 means the evidence could not support a comparison.
 
