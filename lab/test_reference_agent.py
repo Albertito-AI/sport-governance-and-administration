@@ -30,6 +30,36 @@ class DisruptedFixtureTests(unittest.TestCase):
         self.assertEqual(by_plan["A"]["exceptions"], ["late: usable block 5 h", "late: accessible seats 4"])
         self.assertEqual(by_plan["C"]["exceptions"], ["technical sign-off withheld"])
 
+    def test_board_brief_traces_funding_and_policy_and_names_referred_plan(self):
+        report = reconcile(self.records)
+        brief = " ".join(report["draft_board_brief"])
+        self.assertIn("Exclude restricted cash of GBP 4,200 (F03) and receivables of GBP 1,500 (F04)", brief)
+        self.assertIn("6 usable hours (P02) and 8 accessible seats (P03)", brief)
+        self.assertIn("Plan B (Covered arena)", brief)
+        self.assertIn("GBP 100 remains above the reserve", brief)
+        self.assertEqual(report["policy_evidence"]["minimum_general_reserve_gbp"], "P01")
+
+    def test_revised_thresholds_and_multiple_receipts_follow_their_evidence(self):
+        self.records["cash"].append({"ref": "F05", "kind": "general_cleared", "gbp": "20"})
+        self.amend("policy", "P02", "value", "8")
+        self.amend("policy", "P02", "ref", "R12")
+        self.records["policy"].reverse()
+        report = reconcile(self.records)
+        brief = " ".join(report["draft_board_brief"])
+        self.assertIn("GBP 6,120 (F01, F05)", brief)
+        self.assertIn("8 usable hours (R12)", brief)
+        self.assertEqual(report["policy_evidence"]["minimum_block_hours"], "R12")
+        self.assertEqual(report["lowest_worst_cost_eligible_plans"], [])
+
+    def test_shortfall_before_booking_is_distinguished_from_spendable_funds(self):
+        self.amend("cash", "F02", "gbp", "5700")
+        report = reconcile(self.records)
+        self.assertEqual(report["spendable_general_gbp"], -100)
+        brief = " ".join(report["draft_board_brief"])
+        self.assertIn("shortfall of GBP 100 before any new commitment", brief)
+        self.assertNotIn("remains available", brief)
+        self.assertEqual(report["lowest_worst_cost_eligible_plans"], [])
+
     def test_restricted_cash_and_promised_money_cannot_rescue_a_shortfall(self):
         self.amend("cash", "F02", "gbp", "1801")
         self.amend("cash", "F03", "gbp", "14200")
@@ -49,7 +79,10 @@ class DisruptedFixtureTests(unittest.TestCase):
     def test_tied_plans_are_referred_together(self):
         self.amend("signoffs", "G08", "status", "signed")
         self.amend("offers", "O06", "surcharge_gbp", "350")
-        self.assertEqual(reconcile(self.records)["lowest_worst_cost_eligible_plans"], ["B", "C"])
+        report = reconcile(self.records)
+        self.assertEqual(report["lowest_worst_cost_eligible_plans"], ["B", "C"])
+        self.assertIn("Refer plans B and C", report["draft_board_brief"][-1])
+        self.assertIn("GBP 100 remains above the reserve", report["draft_board_brief"][-1])
 
     def test_missing_sign_off_cannot_be_treated_as_favourable(self):
         self.records["signoffs"] = [row for row in self.records["signoffs"] if row["ref"] != "G04"]
