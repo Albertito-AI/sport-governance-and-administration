@@ -42,6 +42,10 @@ Compare the cash calculation, each scenario and every sign-off in the JSON outpu
 
 For a second sitting, use a **copy** of `fixtures/` and change one item at a time. The command `python3 -B reference_agent.py --fixtures path/to/copy` reads your revised packet. Run one round in which the sponsor pays into the restricted fund, one in which a new general liability becomes due and one in which a technical delegate supplies written approval for the split sessions. For the first, record receipt correctly by reducing the receivable and increasing restricted cleared cash. For the third, change the sign-off only after the delegate has supplied it. At what cash figure does the director lose the last viable option? Record the first change that affects the shortlist. An exit code of 0 means at least one plan qualified for human review, 1 means none did, and 2 means the evidence could not support a comparison.
 
+### Test the last affordable pound
+
+[Run a cash sensitivity hearing](CASH_FRONTIER.md) to find the exact amount at which the final referral disappears. The exercise traces each binding quotation and shows which objections survive any change in cash. Compare your handwritten answer with the offline tool and explain a tie to the player representative.
+
 ### Put a language agent to work
 
 Give the reconciled JSON and the role instruction below to a locally approved language agent. The Python worker supplies a reproducible comparison and a rule-based draft. An optional language model can prepare a more readable brief from those same results. Store only synthetic inputs when using this public exercise.
