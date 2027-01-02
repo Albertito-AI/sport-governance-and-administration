@@ -10,6 +10,12 @@ For other exercises, match open orders to their fund and week in T05, check that
 
 Download an editable file for your own use. See the [rights notice](../RIGHTS.md) before distributing copies. The examples follow Harbour Sport Federation, Foundry Athletic Club, City Women’s League and Borough Sport Trust in England and Wales. Substitute the governing clauses, grant terms, dates, currency and officers that apply to the decision you are making.
 
+**Can Saturday’s fixtures go ahead?** A women’s league loses its venue on Friday morning. Which offer can the director take to both squads, and who could still stop the move? Try the [free-to-read exercise](../lab/README.md) with the cash and readiness tools below (T05 and T08).
+
+In a **90-minute online board workshop** with Albert Tan Sin Hon, each group drafts a one-page minute, tests it against a late change and records whose approval is still needed. The case uses fictional figures in pounds sterling. International groups can compare the roles in the exercise with their own arrangements.
+
+[Request a workshop quotation](mailto:info@alberttansinhon.com?subject=Sport%20governance%20workshop%20enquiry&body=Please%20quote%20for%20a%20live%20online%20sport%20governance%20workshop.%0D%0A%0D%0AOrganisation%20and%20country%20or%20region%3A%0D%0AAudience%20and%20group%20size%3A%0D%0APreferred%20dates%20and%20time%20zone%3A%0D%0ALanguage%20and%20format%20preferences%3A%0D%0ADecision%20to%20practise%20%28fictional%20or%20non-confidential%29%3A%0D%0A%0D%0APlease%20confirm%20the%20scope%2C%20fee%2C%20currency%20and%20available%20dates.) or email **info@alberttansinhon.com**. Include the audience, group size, preferred dates, time zone and the decision you want to practise. Keep personal records and confidential cases out of enquiries and public issues. The fee, currency, scope and date are agreed separately in writing.
+
 | Tool | Download | What the instrument produces |
 | --- | --- | --- |
 | T01 | [Scheme of delegation (XLSX)](T01_scheme_of_delegation.xlsx) | An approval matrix for reserved powers, delegations, signing and review. |
